@@ -14,7 +14,7 @@
         
         <!-- Embedded SendGrid Form with full width & taller height -->
         <iframe 
-          src="https://cdn.forms-content-1.sg-form.com/97b64896-bdf6-11f1-b17c-165825bc6156"
+          src="https://a0106a30.sibforms.com/serve/MUIFAKfA1E9tfVF4U6uJYzMYel0bD-xOc62rRqfx7T8M50KNj_kevL1vz3P7-JO-ppcECUafCXIGyFwLJ8rQvbuYcmmDJUATn3lMFOwFa5dNneNEHzGk85CS9TlFG3-NSAG6JMeoWGPptZ0uLfbAWGBh1k2MqzuD3wYNZJdJ5FJpy7DfQVwQI1WHSvW-0EQT4jNfS5-ppZ0F4WTYmQ=="
           class="w-full h-[550px] border-0 rounded-lg bg-white"
           title="Spartan News Daily Email Subscription Form"
           loading="lazy"
@@ -22,7 +22,7 @@
 
         <!-- Footer Navigation -->
         <div class="text-xs text-slate-500 dark:text-slate-400 text-center space-y-2 pt-4 border-t border-slate-200 dark:border-slate-700 mt-4">
-          <p>Powered by SendGrid</p>
+          <p>Powered by Brevo And LSG</p>
           <router-link to="/" class="text-[#003366] dark:text-blue-400 hover:underline inline-block font-semibold">
             &larr; Back to Home News
           </router-link>
