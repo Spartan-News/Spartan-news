@@ -14,6 +14,10 @@ import { WORKER_URL } from '../services/config.js';
 import MediaSearchFilters from './MediaSearchFilters.vue';
 
 const games = ref([]);
+const scoreSource = ref('');
+const scoreWarning = ref('');
+const scoreError = ref('');
+const scoreUpdatedAt = ref(null);
 const activeGameIndex = ref(0);
 const filterCategory = ref('all');
 const sports = computed(() => [...new Set(games.value.map(game => game.sport).filter(Boolean))].sort());
@@ -36,35 +40,64 @@ let pollInterval = null;
 const fetchHudlScores = async () => {
   try {
     const res = await fetch(`${WORKER_URL}/check-scores`);
-    if (res.ok) {
-      const data = await res.json();
-      if (data && Array.isArray(data.games)) {
-        games.value = data.games.map(game => {
-          const status = String(game.status || '').toUpperCase();
-          const homeTeam = typeof game.homeTeam === 'object' && game.homeTeam
-            ? game.homeTeam
-            : { name: game.homeTeam || game.homeTeamName || 'Spartans', score: game.homeScore ?? 0, logo: game.homeLogo || '' };
-          const awayTeam = typeof game.awayTeam === 'object' && game.awayTeam
-            ? game.awayTeam
-            : { name: game.awayTeam || game.awayTeamName || 'Opponent', score: game.awayScore ?? 0, logo: game.awayLogo || '' };
-          return {
-            ...game,
-            homeTeam,
-            awayTeam,
-            gameClock: game.gameClock || game.clock || game.scheduledTime || '',
-            isLive: Boolean(game.isLive) || ['LIVE', 'IN_PROGRESS', 'IN PROGRESS'].includes(status),
-            isFuture: Boolean(game.isFuture) || ['SCHEDULED', 'UPCOMING'].includes(status),
-          };
-        });
-        prunePins();
-        await nextTick();
-        checkScrollOverflow();
-      }
-    }
+    if (!res.ok) throw new Error(`Scoreboard request failed (${res.status}).`);
+
+    const data = await res.json();
+    if (!data || !Array.isArray(data.games)) throw new Error('The scoreboard returned an invalid response.');
+
+    games.value = data.games.map(game => {
+      const status = String(game.status || '').toUpperCase();
+      const homeTeam = typeof game.homeTeam === 'object' && game.homeTeam
+        ? game.homeTeam
+        : { name: game.homeTeam || game.homeTeamName || 'Spartans', score: game.homeScore ?? 0, logo: game.homeLogo || '' };
+      const awayTeam = typeof game.awayTeam === 'object' && game.awayTeam
+        ? game.awayTeam
+        : { name: game.awayTeam || game.awayTeamName || 'Opponent', score: game.awayScore ?? 0, logo: game.awayLogo || '' };
+      return {
+        ...game,
+        homeTeam,
+        awayTeam,
+        gameClock: game.gameClock || game.clock || game.scheduledTime || '',
+        isLive: Boolean(game.isLive) || ['LIVE', 'IN_PROGRESS', 'IN PROGRESS'].includes(status),
+        isFuture: Boolean(game.isFuture) || ['SCHEDULED', 'UPCOMING'].includes(status),
+      };
+    });
+    scoreSource.value = data.source || 'unknown';
+    scoreWarning.value = data.warning || '';
+    scoreError.value = '';
+    scoreUpdatedAt.value = new Date();
+    prunePins();
+    await nextTick();
+    checkScrollOverflow();
   } catch (err) {
-    console.error("Failed to fetch Hudl scores:", err);
+    console.error('Failed to fetch Hudl scores:', err);
+    scoreError.value = 'Could not refresh the scoreboard. Displayed scores may be from the previous update.';
   }
 };
+
+const scoreUpdatedLabel = computed(() => {
+  if (!scoreUpdatedAt.value) return '';
+  return new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'America/Detroit',
+  }).format(scoreUpdatedAt.value);
+});
+
+const scoreSourceLabel = computed(() => {
+  if (scoreError.value) {
+    return `${scoreError.value}${scoreUpdatedLabel.value ? ` Last successful update: ${scoreUpdatedLabel.value}.` : ''}`;
+  }
+  if (scoreSource.value === 'manual') {
+    return `${scoreWarning.value || 'Hudl is temporarily unavailable.'} Showing the manual backup schedule${scoreUpdatedLabel.value ? `, refreshed at ${scoreUpdatedLabel.value}` : ''}.`;
+  }
+  if (scoreSource.value === 'hudl') return `Live schedule from Hudl · Updated at ${scoreUpdatedLabel.value}.`;
+  return 'Loading the latest schedule…';
+});
+
+const scoreSourceClass = computed(() => scoreError.value || scoreSource.value === 'manual'
+  ? 'text-amber-300'
+  : 'text-slate-400');
 
 const checkScrollOverflow = () => {
   if (!tabsContainer.value) return;
@@ -208,6 +241,7 @@ onUnmounted(() => {
       @clear="clearFilters"
     />
     <p role="status" aria-live="polite" class="text-center text-sm text-slate-300">Showing {{ filteredGames.length }} of {{ games.length }} games.</p>
+    <p role="status" aria-live="polite" class="text-center text-xs" :class="scoreSourceClass">{{ scoreSourceLabel }}</p>
 
     <!-- Category Filter Tabs -->
     <div role="group" aria-label="Filter games by status" class="flex flex-wrap justify-center gap-1.5 bg-slate-900 border border-slate-800 p-1.5 rounded-xl text-xs font-bold">
