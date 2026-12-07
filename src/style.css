@@ -14,6 +14,18 @@ body {
   @apply bg-slate-100 text-slate-900 font-sans antialiased transition-colors duration-200;
 }
 
+html {
+  scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
+#app {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
+.holiday-radio {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 /* Dark Mode Body Background & Text */
 .dark body {
   @apply bg-slate-950 text-slate-100;
