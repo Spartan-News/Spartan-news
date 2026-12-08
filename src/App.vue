@@ -161,6 +161,14 @@ onBeforeUnmount(() => {
             </router-link>
 
             <router-link
+              to="/christmas-music"
+              class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
+              active-class="is-active"
+            >
+              <Radio class="w-3.5 h-3.5 text-amber-300" /> 24/7 Spartan Christmas Music
+            </router-link>
+
+            <router-link
               to="/highlights"
               class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"

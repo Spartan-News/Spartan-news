@@ -11,9 +11,11 @@ import ShortUrlView from '../views/ShortUrlView.vue'
 import HudlHighlightsView from '../views/HudlHighlightsView.vue'
 import TermsView from '../views/TermsView.vue'
 import CookiePolicyView from '../views/CookiePolicyView.vue'
+import ChristmasMusicView from '../views/ChristmasMusicView.vue'
 
 const routes = [
   { path: '/', name: 'Home', component: HomeNewsView },
+  { path: '/christmas-music', name: 'ChristmasMusic', component: ChristmasMusicView },
   { path: '/live', name: 'ActiveLive', component: ActiveLiveView },
   { path: '/shorturl', name: 'ShortUrl', component: ShortUrlView },
   { path: '/pastlives', name: 'PastLives', component: PastLivesView },

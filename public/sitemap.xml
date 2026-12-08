@@ -8,6 +8,14 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- 24/7 Spartan Christmas Music -->
+  <url>
+    <loc>https://shsnews.live/christmas-music</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>always</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Hudl Highlights -->
   <url>
     <loc>https://shsnews.live/highlights</loc>
