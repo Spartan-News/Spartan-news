@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { Radio, Tv, History, Sun, Moon, Trophy, Mail, Play, Pause } from 'lucide-vue-next';
+import { Radio, Tv, History, Sun, Moon, Trophy, Mail, Play } from 'lucide-vue-next';
 import { useTheme } from './services/theme.js';
 import { initNotifications } from './services/notifications.js';
 import CookieConsent from './components/CookieConsent.vue';
@@ -11,34 +11,7 @@ const isBrowser = ref(true);
 const route = useRoute();
 const navElement = ref(null);
 const navIndicator = ref({ left: 0, width: 0, visible: false });
-const radioAudio = ref(null);
-const isRadioPlaying = ref(false);
-const radioError = ref(false);
-const radioVolume = ref(1);
 let navResizeObserver;
-
-function setRadioVolume(event) {
-  radioVolume.value = Number(event.target.value);
-  if (radioAudio.value) radioAudio.value.volume = radioVolume.value;
-}
-
-async function toggleRadio() {
-  const audio = radioAudio.value;
-  if (!audio) return;
-
-  if (isRadioPlaying.value) {
-    audio.pause();
-    return;
-  }
-
-  radioError.value = false;
-  try {
-    await audio.play();
-  } catch {
-    isRadioPlaying.value = false;
-    radioError.value = true;
-  }
-}
 
 async function updateNavIndicator() {
   await nextTick();
@@ -102,7 +75,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   navResizeObserver?.disconnect();
-  radioAudio.value?.pause();
 });
 </script>
 
@@ -165,7 +137,7 @@ onBeforeUnmount(() => {
               class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
             >
-              <Radio class="w-3.5 h-3.5 text-amber-300" /> 24/7 Spartan Christmas Music
+              <Radio class="w-3.5 h-3.5 text-violet-400" /> Spartan News Twitch
             </router-link>
 
             <router-link
@@ -248,58 +220,6 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </footer>
-    <section class="holiday-radio fixed inset-x-0 bottom-0 z-[60] border-t border-white/15 bg-sparta-darkblue text-white shadow-[0_-8px_30px_rgba(0,0,0,0.24)]" aria-label="Spartan Christmas radio">
-      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:py-3.5">
-        <div class="flex min-w-0 items-center gap-3">
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 text-sparta-gold" aria-hidden="true">
-            <Radio class="h-5 w-5" />
-          </span>
-          <div class="min-w-0">
-            <p class="truncate text-sm font-extrabold sm:text-base">Spartan Christmas Music</p>
-            <p class="text-xs font-medium text-blue-200">Ad-free holiday radio</p>
-          </div>
-        </div>
-
-        <div class="flex min-w-0 shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-          <button
-            type="button"
-            @click="toggleRadio"
-            :aria-label="isRadioPlaying ? 'Pause Spartan Christmas Music' : 'Listen to Spartan Christmas Music'"
-            class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-sparta-gold px-5 py-2 text-sm font-extrabold text-sparta-darkblue shadow-sm transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
-          >
-            <Pause v-if="isRadioPlaying" class="h-4 w-4" aria-hidden="true" />
-            <Play v-else class="h-4 w-4" aria-hidden="true" />
-            {{ isRadioPlaying ? 'Pause Spartan Christmas Music' : 'Listen to Spartan Christmas Music' }}
-          </button>
-          <label class="flex min-h-11 min-w-0 items-center justify-end gap-2 text-xs font-semibold text-blue-100 sm:justify-start">
-            <span class="shrink-0">Volume</span>
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.01"
-              :value="radioVolume"
-              @input="setRadioVolume"
-              aria-label="Radio volume"
-              class="w-20 accent-sparta-gold sm:w-24"
-            />
-          </label>
-          <span v-if="radioError" class="max-w-36 text-xs text-amber-200" role="status">The stream couldn’t load. Try again.</span>
-        </div>
-      </div>
-      <audio
-        ref="radioAudio"
-        class="sr-only"
-        src="https://media.evenings.co/s/V6rkgJ5RJ"
-        preload="none"
-        :volume="radioVolume"
-        aria-hidden="true"
-        tabindex="-1"
-        @play="isRadioPlaying = true"
-        @pause="isRadioPlaying = false"
-        @error="radioError = true; isRadioPlaying = false"
-      ></audio>
-    </section>
     <CookieConsent v-if="isBrowser" />
   </div>
 </template>
