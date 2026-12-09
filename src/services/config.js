@@ -1,1 +1,2 @@
-export const WORKER_URL = import.meta.env.VITE_WORKER_URL || 'https://noti.router.app.shsnews.live';
+const viteEnv = import.meta.env;
+export const WORKER_URL = (viteEnv && viteEnv.VITE_WORKER_URL) || 'https://noti.router.app.shsnews.live';
