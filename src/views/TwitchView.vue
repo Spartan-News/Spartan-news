@@ -18,7 +18,7 @@ const twitchEmbedUrl = computed(() => {
     <header class="mb-6 text-center">
       <p class="text-sm font-bold uppercase tracking-[0.2em] text-violet-400">Live on Twitch</p>
       <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Spartan News Live</h1>
-      <p class="mt-3 text-slate-300">Watch Spartan News broadcasts on Twitch.</p>
+      <p class="mt-3 text-slate-300">Watch 24/7 Christmas Music on Twitch.</p>
     </header>
 
     <div class="overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
