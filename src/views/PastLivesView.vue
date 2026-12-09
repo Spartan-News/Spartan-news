@@ -104,7 +104,10 @@ async function fetchPastStreams() {
     const response = await fetch(`${API_BASE_URL}/youtube-feed?handle=SpartanNewsLive`)
     if (!response.ok) throw new Error(`Failed to fetch live streams (Status ${response.status})`)
     const data = await response.json()
-    if (data.error) errorMessage.value = data.error
+    if (data.error) {
+      console.error('YouTube feed error:', data.error)
+      errorMessage.value = 'Unable to load past live streams.'
+    }
     const rawItems = Array.isArray(data.items) ? data.items : []
     const replays = rawItems.filter((item) => {
       const title = (item.title || '').toLowerCase()

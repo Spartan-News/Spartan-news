@@ -1,4 +1,5 @@
 import { WORKER_URL } from './config.js';
+import { interpretLiveStatusResponse, unknownLiveStatus } from './liveStatus.js';
 
 async function fetchWorkerJson(path, action) {
   const response = await fetch(`${WORKER_URL}${path}`);
@@ -7,15 +8,16 @@ async function fetchWorkerJson(path, action) {
   try {
     data = await response.json();
   } catch {
-    throw new Error(`The YouTube worker returned an invalid response while ${action}.`);
+    throw new Error(`The worker returned an invalid response while trying to ${action}.`);
   }
 
   if (!data || typeof data !== 'object') {
-    throw new Error(`The YouTube worker returned an invalid response while ${action}.`);
+    throw new Error(`The worker returned an invalid response while trying to ${action}.`);
   }
 
   if (!response.ok) {
-    throw new Error(data.error || `Unable to ${action} (status ${response.status}).`);
+    console.error(`Worker request failed while trying to ${action}:`, response.status, data.error || data);
+    throw new Error(`Unable to ${action}.`);
   }
 
   return data;
@@ -35,31 +37,24 @@ export async function fetchLatestVideos(handle = 'spartannewsdaily8847') {
 }
 
 export async function checkLiveStatus(handle = 'SpartanNewsLive') {
-  const data = await fetchWorkerJson(
-    `/check-live?handle=${encodeURIComponent(handle)}`,
-    'check YouTube live status'
-  );
-
-  if (typeof data.isLive !== 'boolean') {
-    throw new Error(data.error || 'The YouTube worker did not return live status.');
+  try {
+    const response = await fetch(
+      `${WORKER_URL}/check-live?handle=${encodeURIComponent(handle)}`,
+      { cache: 'no-store' }
+    );
+    return await interpretLiveStatusResponse(response);
+  } catch (error) {
+    console.error('Live status check failed:', error);
+    return unknownLiveStatus();
   }
-
-  if (data.isLive && typeof data.videoId !== 'string') {
-    throw new Error('The YouTube worker reported a live stream without a video ID.');
-  }
-
-  return {
-    isLive: data.isLive,
-    videoId: data.videoId || null,
-    title: typeof data.title === 'string' ? data.title : '',
-  };
 }
 
 export async function fetchUpcomingStreams() {
   const data = await fetchWorkerJson('/upcoming-streams', 'fetch the Spartan News calendar');
 
   if (!Array.isArray(data.items)) {
-    throw new Error(data.error || 'The calendar worker did not return upcoming events.');
+    console.error('Calendar worker returned an unexpected schedule payload:', data.error || data);
+    throw new Error('Unable to fetch the Spartan News calendar.');
   }
 
   return data.items.map(stream => {

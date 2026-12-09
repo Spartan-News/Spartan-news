@@ -121,8 +121,13 @@ function applyFilters() { appliedFilters.value = { ...draftFilters.value }; curr
 function clearFilters() { draftFilters.value = { query: '', fromDate: '', toDate: '' }; applyFilters() }
 
 async function refreshLiveStatus() {
-  try { isLiveNow.value = (await checkLiveStatus('SpartanNewsLive')).isLive }
-  catch (err) { console.error('Unable to check Spartan News Live status:', err) }
+  try {
+    const status = await checkLiveStatus('SpartanNewsLive')
+    if (status.status === 'live') isLiveNow.value = true
+    else if (status.status === 'offline') isLiveNow.value = false
+  } catch (err) {
+    console.error('Unable to check Spartan News Live status:', err)
+  }
 }
 
 async function fetchVideos() {
@@ -132,7 +137,10 @@ async function fetchVideos() {
     const response = await fetch(`${API_BASE_URL}/youtube-feed?handle=spartannewsdaily8847`)
     if (!response.ok) throw new Error(`Failed to fetch videos (Status ${response.status})`)
     const data = await response.json()
-    if (data.error) errorMessage.value = data.error
+    if (data.error) {
+      console.error('YouTube feed error:', data.error)
+      errorMessage.value = 'Unable to load YouTube videos. Please try again later.'
+    }
     videos.value = Array.isArray(data.items) ? data.items : []
   } catch (err) {
     console.error('Error loading YouTube feed:', err)
