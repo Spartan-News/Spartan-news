@@ -11,11 +11,9 @@ import ShortUrlView from '../views/ShortUrlView.vue'
 import HudlHighlightsView from '../views/HudlHighlightsView.vue'
 import TermsView from '../views/TermsView.vue'
 import CookiePolicyView from '../views/CookiePolicyView.vue'
-import TwitchView from '../views/TwitchView.vue'
 
 const routes = [
   { path: '/', name: 'Home', component: HomeNewsView },
-  { path: '/christmas-music', alias: '/twitch', name: 'Twitch', component: TwitchView },
   { path: '/live', name: 'ActiveLive', component: ActiveLiveView },
   { path: '/shorturl', name: 'ShortUrl', component: ShortUrlView },
   { path: '/pastlives', name: 'PastLives', component: PastLivesView },
@@ -51,6 +49,16 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, behavior: motion() }
+    if (to.path === from.path) return false
+    return { top: 0, behavior: motion() }
+  },
 })
+
+function motion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
 
 export default router

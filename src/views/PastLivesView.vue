@@ -1,12 +1,16 @@
 <template>
-  <div class="past-lives-container max-w-7xl mx-auto px-4 py-6">
+  <div class="past-lives-container">
     <header class="mb-8">
-      <h1 class="text-3xl font-bold tracking-tight text-white">Past Live Streams</h1>
-      <p class="text-slate-400 mt-1">Watch archived live broadcasts, sports events, and stream replays.</p>
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-gold">Spartan News Network</p>
+      <h1 class="font-display mt-1 text-4xl font-semibold tracking-tight text-white">Past Live Streams</h1>
+      <p class="text-slate-400 mt-2">Watch archived live broadcasts, sports events, and stream replays.</p>
     </header>
 
     <div v-if="errorMessage" role="alert" class="mb-6 rounded-xl border border-red-700 bg-red-900/40 p-4 text-red-200"><p class="font-medium">{{ errorMessage }}</p></div>
-    <div v-if="isLoading" role="status" class="py-8 text-slate-300">Loading past streams...</div>
+    <div v-if="isLoading" role="status" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <p class="sr-only">Loading past streams...</p>
+      <div v-for="n in 6" :key="n" class="h-72 animate-pulse rounded-2xl border border-slate-700/60 bg-slate-800/70"></div>
+    </div>
 
     <template v-else-if="videos.length">
       <MediaSearchFilters
@@ -29,26 +33,32 @@
         </label>
       </div>
       <div v-if="filteredVideos.length" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <article v-for="video in pageVideos" :key="video.id" class="group overflow-hidden rounded-xl border border-slate-700/60 bg-slate-800/80 shadow-lg transition-colors hover:bg-slate-800">
+        <article v-for="video in pageVideos" :key="video.id" class="media-card group overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-800/80 shadow-lg">
           <div class="relative aspect-video overflow-hidden bg-slate-900">
-            <img :src="video.thumbnail" :alt="`Video thumbnail for ${video.title}`" width="640" height="360" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
-            <time v-if="video.publishedAtRaw" :datetime="video.publishedAtRaw" class="absolute bottom-2 right-2 rounded bg-black/80 px-2 py-1 text-xs text-white">{{ video.publishedAt }}</time>
+            <button type="button" tabindex="-1" aria-hidden="true" class="block h-full w-full" @click="playVideo(video)">
+              <img :src="video.thumbnail" alt="" width="640" height="360" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></span>
+              <span class="pointer-events-none absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[#003366] shadow-lg">
+                <Play class="h-5 w-5 fill-current" />
+              </span>
+            </button>
+            <time v-if="video.publishedAtRaw" :datetime="video.publishedAtRaw" class="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/75 px-2.5 py-1 text-xs text-on-brand">{{ video.publishedAt }}</time>
           </div>
-          <div class="p-4">
+          <div class="p-5">
             <h2 class="line-clamp-2 text-base font-semibold text-white">{{ video.title }}</h2>
-            <p class="mt-2 line-clamp-3 text-sm text-slate-300">{{ video.description || 'No description available.' }}</p>
-            <button type="button" @click="playVideo(video)" :aria-label="`Watch replay: ${video.title}`" class="mt-4 min-h-11 rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Watch replay</button>
+            <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300">{{ video.description || 'No description available.' }}</p>
+            <button type="button" @click="playVideo(video)" :aria-label="`Watch replay: ${video.title}`" class="mt-4 min-h-11 rounded-full bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Watch replay</button>
           </div>
         </article>
       </div>
       <div v-else class="rounded-xl border border-slate-700 bg-slate-900 p-6 text-slate-300">
         <p>No replays match those filters.</p>
-        <button type="button" @click="clearFilters" class="mt-3 min-h-11 rounded-lg border border-slate-600 px-4 py-2 font-bold text-white hover:bg-slate-800">Clear filters</button>
+        <button type="button" @click="clearFilters" class="mt-3 min-h-11 rounded-lg border border-slate-600 px-4 py-2 font-bold text-slate-800 hover:bg-slate-800 dark:text-white">Clear filters</button>
       </div>
       <nav v-if="pageCount > 1" aria-label="Replay pages" class="mt-6 flex items-center justify-center gap-4">
-        <button type="button" :disabled="currentPage === 1" @click="currentPage--" class="min-h-11 rounded-lg border border-slate-600 px-4 py-2 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">Previous</button>
+        <button type="button" :disabled="currentPage === 1" @click="currentPage--" class="min-h-11 rounded-lg border border-slate-600 px-4 py-2 font-bold text-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white">Previous</button>
         <span aria-live="polite" class="text-sm text-slate-300">Page {{ currentPage }} of {{ pageCount }}</span>
-        <button type="button" :disabled="currentPage >= pageCount" @click="currentPage++" class="min-h-11 rounded-lg border border-slate-600 px-4 py-2 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">Next</button>
+        <button type="button" :disabled="currentPage >= pageCount" @click="currentPage++" class="min-h-11 rounded-lg border border-slate-600 px-4 py-2 font-bold text-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white">Next</button>
       </nav>
     </template>
     <div v-else class="rounded-2xl border border-slate-800 bg-slate-900/50 py-12 text-center text-slate-300"><p>No past live streams found.</p></div>
@@ -58,12 +68,11 @@
         <h2 id="replay-dialog-title" class="truncate text-lg font-bold">{{ activeVideo.title }}</h2>
         <button type="button" autofocus @click="closeVideo" class="min-h-11 shrink-0 rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold text-white hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Close player</button>
       </div>
-      <div class="aspect-video bg-black">
-        <iframe :src="`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=1&rel=0&cc_load_policy=1`" :title="activeVideo.title" class="h-full w-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="p-3 sm:p-4">
+        <YouTubeEmbed :video-id="activeVideo.id" :title="activeVideo.title" :thumbnail="activeVideo.thumbnail" autoplay show-external-link />
       </div>
       <div class="max-h-40 overflow-y-auto p-4 text-sm text-slate-300">
         <p class="whitespace-pre-line">{{ activeVideo.description || 'No description provided.' }}</p>
-        <a :href="`https://www.youtube.com/watch?v=${activeVideo.id}`" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block font-semibold text-blue-300 underline">Open on YouTube for available captions</a>
       </div>
     </dialog>
   </div>
@@ -72,7 +81,9 @@
 <script setup>
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { Play } from 'lucide-vue-next'
 import MediaSearchFilters from '../components/MediaSearchFilters.vue'
+import YouTubeEmbed from '../components/YouTubeEmbed.vue'
 import { filterMediaItems } from '../services/mediaFilters.js'
 
 const router = useRouter()
@@ -136,6 +147,3 @@ function closeVideo() {
 }
 </script>
 
-<style scoped>
-.video-dialog::backdrop { background: rgb(0 0 0 / 82%); backdrop-filter: blur(4px); }
-</style>

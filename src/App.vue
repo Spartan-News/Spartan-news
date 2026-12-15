@@ -79,34 +79,30 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+  <div class="site-shell text-slate-900 dark:text-slate-100">
     <a href="#route-content" class="skip-to-content">Skip to main content</a>
-    <!-- Royal Blue Navigation Header -->
-    <header class="holiday-header border-b border-blue-900 bg-sparta-blue dark:bg-sparta-darkblue text-white backdrop-blur sticky top-0 z-50 shadow-md">
-      <div class="holiday-lights" aria-hidden="true">
-        <span v-for="light in 18" :key="light" class="holiday-light" :style="{ '--light-index': light }"></span>
-      </div>
-      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <header class="site-header sticky top-0 z-50 text-white">
+      <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
         <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
-          <div class="flex items-center gap-3">
+          <router-link to="/" class="flex items-center gap-3 rounded-xl">
             <img 
               src="https://unavatar.io/youtube/spartannewsdaily8847" 
-              alt="Sparta Senior High School News Logo"
-              class="w-10 h-10 rounded-full border-2 border-white object-cover shadow"
+              alt=""
+              class="w-11 h-11 rounded-full border-2 border-sparta-gold object-cover shadow-md"
             />
             <div>
-              <h1 class="text-xl font-extrabold tracking-wide text-white">Spartan News</h1>
-              <p class="text-xs text-blue-200 font-medium tracking-wider">
-                SPARTAN NEWS NETWORK • SPARTA, MI
+              <p class="font-display text-[1.35rem] leading-none font-semibold tracking-tight text-white">Spartan News</p>
+              <p class="mt-1 text-[11px] text-blue-100/85 font-semibold tracking-[0.16em] uppercase">
+                Sparta Senior High School
               </p>
             </div>
-          </div>
+          </router-link>
 
           <!-- Light / Dark Mode Toggle Button (Mobile) -->
           <button
             @click="toggleTheme" 
             :aria-label="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-            class="sm:hidden p-2 bg-black/30 dark:bg-black/60 border border-white/20 text-blue-100 hover:text-white rounded-lg transition"
+            class="sm:hidden p-2.5 bg-white/10 border border-white/20 text-blue-100 hover:bg-white/15 hover:text-white rounded-full transition"
             :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
           >
             <Sun v-if="isDark" class="w-4 h-4 text-amber-300" />
@@ -116,7 +112,7 @@ onBeforeUnmount(() => {
 
         <div class="flex items-center gap-3 w-full sm:w-auto">
           <!-- Scrollable Navigation Router Links -->
-          <nav ref="navElement" aria-label="Primary navigation" class="primary-nav flex items-center gap-1.5 bg-black/30 dark:bg-black/60 border border-white/20 p-1.5 rounded-lg overflow-x-auto whitespace-nowrap scrollbar-none w-full sm:w-auto">
+          <nav ref="navElement" aria-label="Primary navigation" class="primary-nav flex items-center gap-1 bg-black/25 border border-white/15 p-1.5 rounded-2xl overflow-x-auto whitespace-nowrap scrollbar-none w-full sm:w-auto shadow-inner">
             <span
               class="nav-active-indicator"
               :class="{ 'is-visible': navIndicator.visible }"
@@ -125,7 +121,7 @@ onBeforeUnmount(() => {
             ></span>
             <router-link 
               to="/" 
-              class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
+              class="nav-item px-3.5 py-2 text-[13px] font-bold rounded-xl transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
               exact-active-class="is-active"
             >
@@ -133,16 +129,8 @@ onBeforeUnmount(() => {
             </router-link>
 
             <router-link
-              to="/christmas-music"
-              class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
-              active-class="is-active"
-            >
-              <Radio class="w-3.5 h-3.5 text-violet-400" /> 24/7 Christmas Music
-            </router-link>
-
-            <router-link
               to="/highlights"
-              class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
+              class="nav-item px-3.5 py-2 text-[13px] font-bold rounded-xl transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
             >
               <Play class="w-3.5 h-3.5 text-amber-300" /> Highlights
@@ -150,7 +138,7 @@ onBeforeUnmount(() => {
 
             <router-link
               to="/scoreboard" 
-              class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
+              class="nav-item px-3.5 py-2 text-[13px] font-bold rounded-xl transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
             >
               <Trophy class="w-3.5 h-3.5 text-amber-400" /> Scores
@@ -158,7 +146,7 @@ onBeforeUnmount(() => {
 
             <router-link 
               to="/live" 
-              class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
+              class="nav-item px-3.5 py-2 text-[13px] font-bold rounded-xl transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
             >
               <Radio class="w-3.5 h-3.5 text-red-600" /> Active Stream
@@ -166,7 +154,7 @@ onBeforeUnmount(() => {
 
             <router-link 
               to="/pastlives" 
-              class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
+              class="nav-item px-3.5 py-2 text-[13px] font-bold rounded-xl transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
             >
               <History class="w-3.5 h-3.5" /> Past Streams
@@ -176,7 +164,7 @@ onBeforeUnmount(() => {
             <router-link 
               v-if="isBrowser"
               to="/subscribe" 
-              class="nav-item px-3.5 py-1.5 text-xs font-bold rounded-md transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
+              class="nav-item px-3.5 py-2 text-[13px] font-bold rounded-xl transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
             >
               <Mail class="w-3.5 h-3.5 text-emerald-400" /> Subscribe
@@ -188,7 +176,7 @@ onBeforeUnmount(() => {
           <button
             @click="toggleTheme" 
             :aria-label="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-            class="hidden sm:block p-2 bg-black/30 dark:bg-black/60 border border-white/20 text-blue-100 hover:text-white rounded-lg transition shrink-0"
+            class="hidden sm:block p-2.5 bg-white/10 border border-white/20 text-blue-100 hover:bg-white/15 hover:text-white rounded-full transition shrink-0"
             :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
           >
             <Sun v-if="isDark" class="w-4 h-4 text-amber-300" />
@@ -198,13 +186,18 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <main id="route-content" tabindex="-1" class="seasonal-main max-w-7xl mx-auto px-4 py-8">
-      <router-view />
+    <main id="route-content" tabindex="-1" class="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-11">
+      <router-view v-slot="{ Component, route: viewRoute }">
+        <transition name="page" appear>
+          <component :is="Component" :key="viewRoute.path" />
+        </transition>
+      </router-view>
     </main>
 
-    <footer class="border-t border-slate-300 dark:border-slate-800 mt-20 py-8 bg-slate-200 dark:bg-slate-950 text-slate-600 dark:text-slate-400">
-      <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
-        <p class="text-xs font-semibold">Sparta Senior High School • Live Streaming & Broadcast Club</p>
+    <footer class="site-footer mt-16 py-10 text-slate-600 dark:text-slate-400">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-2">
+        <p class="font-display text-2xl text-sparta-blue dark:text-white">Spartan News</p>
+        <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Sparta Senior High School · Live Streaming & Broadcast Club</p>
         <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-4 text-[11px] text-slate-500">
           <span>Built for Spartan News Network • Sparta, Michigan</span>
           <span>•</span>
@@ -236,20 +229,21 @@ onBeforeUnmount(() => {
 }
 
 .nav-item.is-active {
-  color: #0033a0;
+  color: #003366;
   font-weight: 800;
 }
 
 .nav-active-indicator {
   position: absolute;
   z-index: 0;
+  pointer-events: none;
   top: 6px;
   bottom: 6px;
   left: 0;
-  border-radius: 0.375rem;
+  border-radius: 0.75rem;
   background: white;
   opacity: 0;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  box-shadow: 0 8px 18px rgb(0 20 40 / 18%);
   transition: left 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
 }
 

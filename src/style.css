@@ -3,15 +3,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-sparta-blue: #0033A0;
-  --color-sparta-darkblue: #001E62;
+  --color-sparta-blue: #003366;
+  --color-sparta-darkblue: #001f3f;
   --color-sparta-gold: #FFC72C;
-  --color-sparta-accent: #1D4ED8;
+  --color-sparta-accent: #0b4f8a;
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
 }
 
 /* Light Mode Defaults */
 body {
-  @apply bg-slate-100 text-slate-900 font-sans antialiased transition-colors duration-200;
+  @apply text-slate-900 font-sans antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 /* Dark Mode Body Background & Text */
@@ -36,8 +43,12 @@ body {
   background-color: #e2e8f0 !important;
 }
 
-:root:not(.dark) #route-content [class~="text-white"]:not(button):not([role="button"]) {
+:root:not(.dark) #route-content [class~="text-white"]:not(button):not([role="button"]):not(.text-on-brand) {
   color: #0f172a !important;
+}
+
+.text-on-brand {
+  color: #fff !important;
 }
 
 :root:not(.dark) #route-content [class*="text-slate-100"],
@@ -97,122 +108,117 @@ body {
   color: #1e293b !important;
 }
 
-/* Seasonal details stay in the shared shell so every page gets the same treatment. */
-.holiday-header {
-  isolation: isolate;
+.site-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(880px 420px at 0% -12%, rgb(0 51 102 / 0.08), transparent 58%),
+    radial-gradient(640px 320px at 100% 0%, rgb(255 199 44 / 0.16), transparent 46%),
+    #f3f6fb;
 }
 
-.holiday-lights {
+.dark .site-shell {
+  background:
+    radial-gradient(760px 380px at 100% -8%, rgb(255 199 44 / 0.08), transparent 48%),
+    radial-gradient(920px 520px at 0% -10%, rgb(0 51 102 / 0.55), transparent 56%),
+    #020617;
+}
+
+.site-header {
+  background:
+    linear-gradient(#ffc72c, #ffc72c) bottom / 100% 3px no-repeat,
+    #003366;
+  box-shadow: 0 16px 36px -24px rgb(0 20 40 / 80%);
+}
+
+.dark .site-header {
+  background:
+    linear-gradient(#ffc72c, #ffc72c) bottom / 100% 3px no-repeat,
+    #001f3f;
+}
+
+.site-footer {
+  border-top: 3px solid #ffc72c;
+  background: #e8eef6;
+}
+
+.dark .site-footer {
+  background: #020617;
+  border-top-color: #ffc72c;
+}
+
+.media-card {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.player-frame {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgb(255 199 44 / 32%);
+  background:
+    radial-gradient(420px 180px at 50% 40%, rgb(0 51 102 / 45%), transparent 70%),
+    #041525;
+  box-shadow: 0 22px 50px -32px rgb(0 20 40 / 85%);
+}
+
+:root:not(.dark) #route-content .player-frame :is(h3, p, svg) {
+  color: #e2e8f0 !important;
+}
+
+#route-content {
+  position: relative;
+}
+
+.page-enter-active {
+  animation: page-enter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-leave-active {
   position: absolute;
-  z-index: 2;
   top: 0;
   left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-around;
-  height: 12px;
-  pointer-events: none;
+  width: 100%;
+  animation: page-leave 180ms ease both;
 }
 
-.holiday-lights::before {
-  content: "";
-  position: absolute;
-  left: -1%;
-  right: -1%;
-  top: -9px;
-  height: 22px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.7);
-  border-radius: 0 0 50% 50%;
+.page-enter-active > * {
+  animation: rise-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.holiday-light {
-  position: relative;
-  width: 8px;
-  height: 11px;
-  border-radius: 45% 45% 50% 50%;
-  background: var(--bulb-color, #fbbf24);
-  box-shadow: 0 0 7px 2px color-mix(in srgb, var(--bulb-color, #fbbf24) 72%, transparent);
-  animation: christmas-twinkle 2.2s ease-in-out infinite;
-  animation-delay: calc(var(--light-index) * -0.17s);
+.page-enter-active > *:nth-child(2) { animation-delay: 55ms; }
+.page-enter-active > *:nth-child(3) { animation-delay: 100ms; }
+.page-enter-active > *:nth-child(n + 4) { animation-delay: 140ms; }
+
+#route-content :is(button, .btn) {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
-.holiday-light:nth-child(4n + 1) { --bulb-color: #fb7185; }
-.holiday-light:nth-child(4n + 2) { --bulb-color: #facc15; }
-.holiday-light:nth-child(4n + 3) { --bulb-color: #4ade80; }
-.holiday-light:nth-child(4n) { --bulb-color: #7dd3fc; }
-
-.holiday-light::before {
-  content: "";
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #334155;
-  top: -3px;
-  left: 2px;
-  border-radius: 2px 2px 0 0;
+.video-dialog {
+  animation: dialog-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.seasonal-main {
-  position: relative;
+.video-dialog::backdrop {
+  background: rgb(2 8 20 / 78%);
+  backdrop-filter: blur(6px);
 }
 
-.seasonal-main::before,
-.seasonal-main::after {
-  position: fixed;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.34;
-  color: #16a34a;
-  font-size: 1.5rem;
-  animation: seasonal-drift 7s ease-in-out infinite;
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 
-.seasonal-main::before {
-  content: "❄";
-  top: 25vh;
-  left: max(12px, calc((100vw - 1440px) / 2));
-  color: #38bdf8;
+@keyframes page-leave {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
-.seasonal-main::after {
-  content: "✦";
-  top: 62vh;
-  right: max(14px, calc((100vw - 1440px) / 2));
-  color: #eab308;
-  animation-delay: -3.5s;
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
 
-#route-content > * {
-  animation: page-settle 420ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
-}
-
-#route-content a,
-#route-content button {
-  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
-}
-
-#route-content a:hover,
-#route-content button:hover {
-  filter: brightness(1.04);
-}
-
-#route-content button:hover {
-  transform: translateY(-1px);
-}
-
-@keyframes christmas-twinkle {
-  0%, 100% { opacity: 0.72; transform: translateY(0) scale(0.9); }
-  50% { opacity: 1; transform: translateY(1px) scale(1.08); }
-}
-
-@keyframes seasonal-drift {
-  0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(12px) rotate(8deg); }
-}
-
-@keyframes page-settle {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
 
 .skip-to-content {
@@ -240,6 +246,17 @@ body {
   box-shadow: 0 0 0 2px #001e62;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .media-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px rgb(0 51 102 / 0.55);
+  }
+
+  #route-content :is(button, .btn):hover {
+    transform: translateY(-1px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -248,10 +265,13 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  .holiday-light,
-  .seasonal-main::before,
-  .seasonal-main::after,
-  #route-content > * {
+  .page-enter-active,
+  .page-leave-active,
+  .page-enter-active > *,
+  .video-dialog,
+  .media-card,
+  #route-content :is(button, .btn) {
     animation: none !important;
+    transform: none !important;
   }
 }
