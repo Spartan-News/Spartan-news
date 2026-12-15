@@ -130,6 +130,83 @@ body {
   box-shadow: 0 16px 36px -24px rgb(0 20 40 / 80%);
 }
 
+.holiday-frost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+}
+
+.holiday-frost span {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(126 182 217 / 35%);
+}
+
+.holiday-frost span:nth-child(odd) {
+  background: #7eb6d9;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 28%);
+}
+
+.holiday-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  left: calc(var(--i) * 6.1%);
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: 0.7;
+  animation: snow-fall 16s linear infinite;
+  animation-delay: calc(var(--i) * -1s);
+}
+
+.snowflake:nth-child(3n) {
+  width: 4px;
+  height: 4px;
+  background: #7eb6d9;
+  opacity: 0.8;
+}
+
+.snowflake:nth-child(4n) {
+  left: calc(var(--i) * 6.1% + 2%);
+}
+
+#route-content,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.holiday-note {
+  color: #1e6394;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.dark .holiday-note {
+  color: #7eb6d9;
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, -8vh, 0); }
+  to { transform: translate3d(12px, 108vh, 0); }
+}
+
 .dark .site-header {
   background:
     linear-gradient(#7eb6d9, #7eb6d9) bottom / 100% 3px no-repeat,
@@ -284,8 +361,14 @@ dialog.video-dialog {
   .page-enter-active > *,
   .video-dialog,
   .media-card,
+  .snowflake,
   #route-content :is(button, .btn) {
     animation: none !important;
     transform: none !important;
+  }
+
+  .snowflake {
+    top: calc(var(--i) * 5vh);
+    opacity: 0.45;
   }
 }
