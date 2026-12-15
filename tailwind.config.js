@@ -10,7 +10,7 @@ export default {
         sparta: {
           green: '#004B23',
           dark: '#003318',
-          gold: '#FFC72C',
+          gold: '#7EB6D9',
           light: '#007236',
         }
       }

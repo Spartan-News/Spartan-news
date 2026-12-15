@@ -1,7 +1,7 @@
 <template>
   <article class="mx-auto max-w-4xl space-y-7 rounded-2xl border border-slate-200 bg-white p-6 text-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 sm:p-10">
     <header class="border-b border-slate-200 pb-5 dark:border-slate-700">
-      <p class="text-xs font-black uppercase tracking-[0.18em] text-blue-700 dark:text-sparta-gold">Spartan News</p>
+      <p class="text-xs font-black uppercase tracking-[0.18em] text-blue-700 dark:text-sparta-sky">Spartan News</p>
       <h1 class="mt-2 text-3xl font-black text-slate-950 dark:text-white">Terms of Service</h1>
       <p class="mt-2 text-sm">Effective November 16, 2026</p>
     </header>

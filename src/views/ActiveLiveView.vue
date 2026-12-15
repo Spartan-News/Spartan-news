@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { Tv, Radio, Calendar, RefreshCw, Trophy, Activity } from 'lucide-vue-next';
+import YouTubeEmbed from '../components/YouTubeEmbed.vue';
 import { checkLiveStatus, fetchUpcomingStreams } from '../services/youtube.js';
 import { isYouTubeVideoId, publicBroadcastTitle, unknownLiveStatus } from '../services/liveStatus.js';
 import { startGameLiveActivity } from '../services/notifications.js';
@@ -26,12 +27,6 @@ const showEmbed = computed(() =>
   (broadcastStatus.value === 'live' || broadcastStatus.value === 'unknown') &&
   isYouTubeVideoId(currentLiveVideoId.value)
 );
-const embedSrc = computed(() => {
-  if (!isYouTubeVideoId(currentLiveVideoId.value)) return '';
-  const params = new URLSearchParams({ cc_load_policy: '1' });
-  if (broadcastStatus.value === 'live') params.set('autoplay', '1');
-  return `https://www.youtube.com/embed/${currentLiveVideoId.value}?${params.toString()}`;
-});
 const statusLabel = computed(() => {
   if (broadcastStatus.value === 'live') return 'LIVE';
   if (broadcastStatus.value === 'offline') return 'OFFLINE';
@@ -235,10 +230,11 @@ onUnmounted(() => {
   <div class="space-y-8">
     <div class="flex items-center justify-between">
       <div>
-        <h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          <Radio class="w-6 h-6 text-red-500 animate-pulse" /> Current Live Broadcast
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Spartan News Network</p>
+        <h2 class="mt-1 text-3xl font-display font-semibold text-white tracking-tight flex items-center gap-2">
+          <Radio class="w-6 h-6 text-red-500" :class="{ 'animate-pulse': broadcastStatus === 'live' }" /> Current Live Broadcast
         </h2>
-        <p class="text-sm text-slate-400">Official live streaming feed from Sparta Senior High School</p>
+        <p class="text-sm text-slate-400 mt-1">Official live streaming feed from Sparta Senior High School</p>
       </div>
       <button type="button" @click="refreshLiveStatus({ manual: true })" class="p-2 bg-slate-900 border border-slate-800 hover:bg-slate-800 rounded-lg transition" title="Refresh Live Data" aria-label="Refresh live broadcast status">
         <RefreshCw class="w-4 h-4 text-slate-300" :class="{ 'animate-spin': liveLoading }" />
@@ -299,20 +295,17 @@ onUnmounted(() => {
       </div>
 
       <div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 aspect-video bg-black rounded-xl overflow-hidden relative border border-slate-800">
-          <!-- Active Stream Player -->
-          <iframe
+        <div class="lg:col-span-2">
+          <YouTubeEmbed
             v-if="showEmbed"
             :key="`${broadcastStatus}-${currentLiveVideoId}`"
-            :src="embedSrc"
+            :video-id="currentLiveVideoId"
             :title="liveStreamTitle || 'Spartan News live broadcast'"
-            class="w-full h-full"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-          
-          <div v-else class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-slate-950/90">
+            poster
+            show-external-link
+          />
+
+          <div v-else class="player-frame flex aspect-video w-full flex-col items-center justify-center text-center p-6">
             <Tv class="w-16 h-16 text-slate-700 mb-3" />
             <template v-if="broadcastStatus === 'offline'">
               <h3 class="text-lg font-bold text-slate-300">No Stream Active Right Now</h3>
@@ -332,7 +325,7 @@ onUnmounted(() => {
                 Looking up the current Spartan News stream.
               </p>
             </template>
-            <router-link to="/pastlives" class="mt-4 px-4 py-2 bg-sparta-green hover:bg-sparta-light text-white text-xs font-bold rounded-lg transition">
+            <router-link to="/pastlives" class="btn text-on-brand mt-4 inline-flex min-h-11 items-center rounded-full bg-sparta-blue px-4 py-2 text-xs font-bold hover:bg-[#00264d]">
               View Stream Replays
             </router-link>
           </div>
@@ -340,7 +333,7 @@ onUnmounted(() => {
 
         <div class="flex flex-col justify-between space-y-4">
           <div>
-            <span class="text-xs font-bold text-sparta-gold uppercase tracking-wider">Broadcast Status</span>
+            <span class="text-xs font-bold text-sparta-sky uppercase tracking-wider">Broadcast Status</span>
             <h2 class="text-xl font-extrabold text-white mt-1 leading-snug">
               {{ broadcastStatus === 'offline' || !liveStreamTitle ? 'Sparta High School Live Stream' : liveStreamTitle }}
             </h2>
@@ -355,7 +348,7 @@ onUnmounted(() => {
           <!-- Dynamic Upcoming Broadcast Schedule -->
           <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-3">
             <h4 class="text-xs font-bold text-slate-300 uppercase flex items-center gap-1.5">
-              <Calendar class="w-4 h-4 text-sparta-gold" /> Upcoming Spartan News Events
+              <Calendar class="w-4 h-4 text-sparta-sky" /> Upcoming Spartan News Events
             </h4>
 
             <a href="https://calendar.google.com/calendar/u/0?cid=ZmNlMDNmMmFmNThlNmQzMDNiNjEwZGEzZGY2ZTM5MjQ1ZDBlN2U4YTRiYmJlMGNlNTY1NWQ0OGNmZDgwNzU4NEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" class="block text-[11px] font-semibold text-blue-400 hover:text-blue-300">Open full Google Calendar</a>
@@ -371,7 +364,7 @@ onUnmounted(() => {
                 class="flex flex-col border-b border-slate-800/60 pb-1.5 gap-0.5"
               >
                 <span class="text-slate-200 font-semibold line-clamp-1">{{ stream.title }}</span>
-                <span class="text-sparta-gold font-mono text-[11px]">{{ stream.scheduledTime }}</span>
+                <span class="text-sparta-sky font-mono text-[11px]">{{ stream.scheduledTime }}</span>
               </li>
             </ul>
 

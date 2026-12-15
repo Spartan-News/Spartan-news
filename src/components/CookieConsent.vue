@@ -31,7 +31,7 @@ onUnmounted(() => window.removeEventListener('spartan-cookie-settings', openSett
   >
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="max-w-xl">
-        <p class="mb-1 text-xs font-black uppercase tracking-[0.18em] text-sparta-blue dark:text-sparta-gold">A tiny site note</p>
+        <p class="mb-1 text-xs font-black uppercase tracking-[0.18em] text-sparta-blue dark:text-sparta-sky">A tiny site note</p>
         <h2 id="cookie-title" class="text-xl font-black">Do you accept our yummy cookies?</h2>
         <p id="cookie-description" class="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Analytics cookies help us see which pages are popular. The essential site bits work either way. Your choice lasts 180 days.

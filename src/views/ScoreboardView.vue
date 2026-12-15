@@ -4,11 +4,12 @@ import LiveScoreboard from '../components/LiveScoreBoard.vue';
 
 <template>
   <div class="max-w-3xl mx-auto space-y-6">
-    <div class="text-center space-y-1">
-      <h1 class="text-2xl font-black text-white tracking-tight">
+    <div class="text-center space-y-2">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Sparta Athletics</p>
+      <h1 class="font-display text-4xl font-semibold text-white tracking-tight">
         Spartan Athletics Live Scoreboard
       </h1>
-      <p class="text-xs text-slate-400">
+      <p class="text-sm text-slate-400">
         Real-time game tracking powered by Hudl Fan & Sparta High School
       </p>
     </div>

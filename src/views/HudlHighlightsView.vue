@@ -2,8 +2,8 @@
   <section class="max-w-7xl mx-auto" aria-labelledby="hudl-highlights-heading">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-gold">Sparta Athletics</p>
-        <h1 id="hudl-highlights-heading" class="mt-1 text-3xl font-black text-white">Hudl Highlights</h1>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Sparta Athletics</p>
+        <h1 id="hudl-highlights-heading" class="font-display mt-1 text-4xl font-semibold text-white">Hudl Highlights</h1>
         <p class="mt-2 text-slate-400">Recent highlights from Sparta teams.</p>
       </div>
       <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sky-400 hover:text-sky-300">View Sparta on Hudl</a>
@@ -13,7 +13,7 @@
       <div v-for="n in 6" :key="n" class="h-52 rounded-xl bg-slate-800/60 animate-pulse border border-slate-700/50"></div>
     </div>
     <div v-else-if="highlights.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <a v-for="highlight in highlights" :key="highlight.id" :href="highlight.url" target="_blank" rel="noopener noreferrer" class="group overflow-hidden rounded-xl border border-slate-700/60 bg-slate-800/80 hover:bg-slate-800 transition-colors">
+      <a v-for="highlight in highlights" :key="highlight.id" :href="highlight.url" target="_blank" rel="noopener noreferrer" class="media-card group overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-800/80">
         <div class="aspect-video bg-slate-950 overflow-hidden">
           <img v-if="highlight.thumbnail" :src="highlight.thumbnail" :alt="highlight.title" loading="lazy" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" />
           <div v-else class="h-full flex items-center justify-center text-slate-600 text-sm font-bold">SPARTA HIGHLIGHT</div>
