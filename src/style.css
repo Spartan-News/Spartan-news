@@ -130,60 +130,113 @@ body {
   box-shadow: 0 16px 36px -24px rgb(0 20 40 / 80%);
 }
 
-.holiday-frost {
+.holiday-lights {
   position: absolute;
+  z-index: 5;
   top: 0;
   left: 0;
   right: 0;
   display: flex;
   justify-content: space-evenly;
+  height: 28px;
   pointer-events: none;
 }
 
-.holiday-frost span {
-  width: 7px;
-  height: 7px;
-  margin-top: -3px;
+.holiday-lights::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  height: 3px;
   border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgb(126 182 217 / 35%);
+  background: #1f7a4d;
 }
 
-.holiday-frost span:nth-child(odd) {
-  background: #7eb6d9;
-  box-shadow: 0 0 0 3px rgb(255 255 255 / 28%);
+.holiday-bulb {
+  --bulb: #fff;
+  width: 11px;
+  height: 15px;
+  margin-top: 8px;
+  border-radius: 40% 40% 50% 50%;
+  background: var(--bulb);
+  box-shadow: 0 0 10px var(--bulb);
+  animation: bulb-glow 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.18s);
+}
+
+.holiday-bulb:nth-child(4n + 2) { --bulb: #7eb6d9; }
+.holiday-bulb:nth-child(4n + 3) { --bulb: #d64550; }
+.holiday-bulb:nth-child(4n) { --bulb: #3d9a68; }
+
+.holiday-garland {
+  position: absolute;
+  z-index: 4;
+  top: 26px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8px 6px, #d64550 3px, transparent 4px) 0 0 / 22px 12px repeat-x,
+    radial-gradient(circle at 16px 6px, #fff 2px, transparent 3px) 0 0 / 22px 12px repeat-x,
+    radial-gradient(ellipse at 50% 0, #1f7a4d 0 7px, transparent 8px) 0 0 / 18px 12px repeat-x;
+}
+
+.holiday-banner {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  background: #0c4d78;
+  color: #fff;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.55rem 1rem;
 }
 
 .holiday-snow {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 30;
   overflow: hidden;
   pointer-events: none;
 }
 
 .snowflake {
   position: absolute;
-  top: -12px;
-  left: calc(var(--i) * 6.1%);
-  width: 6px;
-  height: 6px;
+  top: -8vh;
+  left: calc((var(--i) * 2.7%) + 1%);
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: #fff;
-  opacity: 0.7;
-  animation: snow-fall 16s linear infinite;
-  animation-delay: calc(var(--i) * -1s);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.9;
+  text-shadow: 0 0 6px rgb(126 182 217 / 80%);
+  animation: snow-fall 11s linear infinite;
+  animation-delay: calc(var(--i) * -0.55s);
+}
+
+.snowflake.is-crystal {
+  width: auto;
+  height: auto;
+  background: transparent;
+  font-size: 22px;
 }
 
 .snowflake:nth-child(3n) {
-  width: 4px;
-  height: 4px;
-  background: #7eb6d9;
-  opacity: 0.8;
+  color: #7eb6d9;
+  font-size: 16px;
+  opacity: 0.85;
 }
 
-.snowflake:nth-child(4n) {
-  left: calc(var(--i) * 6.1% + 2%);
+.snowflake:nth-child(5n) {
+  font-size: 28px;
 }
 
 #route-content,
@@ -203,8 +256,43 @@ body {
 }
 
 @keyframes snow-fall {
-  from { transform: translate3d(0, -8vh, 0); }
-  to { transform: translate3d(12px, 108vh, 0); }
+  from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  to { transform: translate3d(18px, 112vh, 0) rotate(180deg); }
+}
+
+@keyframes bulb-glow {
+  0%, 100% { opacity: 0.55; filter: brightness(0.85); }
+  50% { opacity: 1; filter: brightness(1.25); }
+}
+
+.media-card {
+  position: relative;
+}
+
+.media-card::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background: radial-gradient(circle at 12px 2px, #fff 7px, transparent 8px) 0 0 / 24px 12px repeat-x;
+}
+
+.media-card::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 12px;
+  width: 16px;
+  height: 20px;
+  border-radius: 50%;
+  background: #d64550;
+  box-shadow: 0 -9px 0 -5px #1f7a4d;
+  pointer-events: none;
 }
 
 .dark .site-header {
@@ -362,13 +450,14 @@ dialog.video-dialog {
   .video-dialog,
   .media-card,
   .snowflake,
+  .holiday-bulb,
   #route-content :is(button, .btn) {
     animation: none !important;
     transform: none !important;
   }
 
   .snowflake {
-    top: calc(var(--i) * 5vh);
-    opacity: 0.45;
+    top: calc(var(--i) * 4.5vh);
+    opacity: 0.7;
   }
 }
