@@ -103,7 +103,7 @@ function onFrameLoad() {
   overflow: hidden;
   border-radius: 1rem;
   background: #041525;
-  border: 1px solid rgb(255 199 44 / 32%);
+  border: 1px solid rgb(126 182 217 / 40%);
   box-shadow: 0 22px 50px -32px rgb(0 20 40 / 85%);
 }
 
@@ -222,7 +222,7 @@ function onFrameLoad() {
   height: 2rem;
   border-radius: 999px;
   border: 3px solid rgb(255 255 255 / 25%);
-  border-top-color: #ffc72c;
+  border-top-color: #7eb6d9;
   animation: yt-spin 0.8s linear infinite;
 }
 

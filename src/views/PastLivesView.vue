@@ -1,7 +1,7 @@
 <template>
   <div class="past-lives-container">
     <header class="mb-8">
-      <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-gold">Spartan News Network</p>
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Spartan News Network</p>
       <h1 class="font-display mt-1 text-4xl font-semibold tracking-tight text-white">Past Live Streams</h1>
       <p class="text-slate-400 mt-2">Watch archived live broadcasts, sports events, and stream replays.</p>
     </header>
@@ -27,7 +27,7 @@
         <p role="status" aria-live="polite" class="text-sm text-slate-300">Showing {{ rangeStart }}-{{ rangeEnd }} of {{ filteredVideos.length }} replays (latest feed).</p>
         <label for="replay-page-size" class="flex items-center gap-2 text-sm font-semibold text-slate-200">
           Videos per page
-          <select id="replay-page-size" v-model.number="pageSize" @change="currentPage = 1" class="min-h-11 rounded-lg border border-slate-600 bg-slate-900 px-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
+          <select id="replay-page-size" v-model.number="pageSize" @change="currentPage = 1" class="min-h-11 rounded-lg border border-slate-600 bg-slate-900 px-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">
             <option :value="6">6</option><option :value="12">12</option><option :value="20">20</option>
           </select>
         </label>
@@ -47,7 +47,7 @@
           <div class="p-5">
             <h2 class="line-clamp-2 text-base font-semibold text-white">{{ video.title }}</h2>
             <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300">{{ video.description || 'No description available.' }}</p>
-            <button type="button" @click="playVideo(video)" :aria-label="`Watch replay: ${video.title}`" class="mt-4 min-h-11 rounded-full bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Watch replay</button>
+            <button type="button" @click="playVideo(video)" :aria-label="`Watch replay: ${video.title}`" class="mt-4 min-h-11 rounded-full bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Watch replay</button>
           </div>
         </article>
       </div>

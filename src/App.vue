@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
             <img 
               src="https://unavatar.io/youtube/spartannewsdaily8847" 
               alt=""
-              class="w-11 h-11 rounded-full border-2 border-sparta-gold object-cover shadow-md"
+              class="w-11 h-11 rounded-full border-2 border-sparta-sky object-cover shadow-md"
             />
             <div>
               <p class="font-display text-[1.35rem] leading-none font-semibold tracking-tight text-white">Spartan News</p>
@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
               class="nav-item px-3.5 py-2 text-[13px] font-bold rounded-xl transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
             >
-              <Play class="w-3.5 h-3.5 text-amber-300" /> Highlights
+              <Play class="w-3.5 h-3.5 text-sparta-sky" /> Highlights
             </router-link>
 
             <router-link
@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
               class="nav-item px-3.5 py-2 text-[13px] font-bold rounded-xl transition flex items-center gap-1.5 text-blue-100 hover:text-white shrink-0"
               active-class="is-active"
             >
-              <Trophy class="w-3.5 h-3.5 text-amber-400" /> Scores
+              <Trophy class="w-3.5 h-3.5 text-sparta-sky" /> Scores
             </router-link>
 
             <router-link 

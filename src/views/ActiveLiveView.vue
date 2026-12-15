@@ -230,7 +230,7 @@ onUnmounted(() => {
   <div class="space-y-8">
     <div class="flex items-center justify-between">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-gold">Spartan News Network</p>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Spartan News Network</p>
         <h2 class="mt-1 text-3xl font-display font-semibold text-white tracking-tight flex items-center gap-2">
           <Radio class="w-6 h-6 text-red-500" :class="{ 'animate-pulse': broadcastStatus === 'live' }" /> Current Live Broadcast
         </h2>
@@ -333,7 +333,7 @@ onUnmounted(() => {
 
         <div class="flex flex-col justify-between space-y-4">
           <div>
-            <span class="text-xs font-bold text-sparta-gold uppercase tracking-wider">Broadcast Status</span>
+            <span class="text-xs font-bold text-sparta-sky uppercase tracking-wider">Broadcast Status</span>
             <h2 class="text-xl font-extrabold text-white mt-1 leading-snug">
               {{ broadcastStatus === 'offline' || !liveStreamTitle ? 'Sparta High School Live Stream' : liveStreamTitle }}
             </h2>
@@ -348,7 +348,7 @@ onUnmounted(() => {
           <!-- Dynamic Upcoming Broadcast Schedule -->
           <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 space-y-3">
             <h4 class="text-xs font-bold text-slate-300 uppercase flex items-center gap-1.5">
-              <Calendar class="w-4 h-4 text-sparta-gold" /> Upcoming Spartan News Events
+              <Calendar class="w-4 h-4 text-sparta-sky" /> Upcoming Spartan News Events
             </h4>
 
             <a href="https://calendar.google.com/calendar/u/0?cid=ZmNlMDNmMmFmNThlNmQzMDNiNjEwZGEzZGY2ZTM5MjQ1ZDBlN2U4YTRiYmJlMGNlNTY1NWQ0OGNmZDgwNzU4NEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" class="block text-[11px] font-semibold text-blue-400 hover:text-blue-300">Open full Google Calendar</a>
@@ -364,7 +364,7 @@ onUnmounted(() => {
                 class="flex flex-col border-b border-slate-800/60 pb-1.5 gap-0.5"
               >
                 <span class="text-slate-200 font-semibold line-clamp-1">{{ stream.title }}</span>
-                <span class="text-sparta-gold font-mono text-[11px]">{{ stream.scheduledTime }}</span>
+                <span class="text-sparta-sky font-mono text-[11px]">{{ stream.scheduledTime }}</span>
               </li>
             </ul>
 

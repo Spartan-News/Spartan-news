@@ -2,7 +2,7 @@
   <div class="mx-auto flex w-full max-w-2xl items-center justify-center py-4">
     <div class="w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-800">
       <div class="bg-sparta-blue text-on-brand p-8 text-center">
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-gold">Sparta Senior High School</p>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Sparta Senior High School</p>
         <h1 class="font-display mt-2 text-3xl font-semibold">Spartan News Alerts</h1>
         <p class="mt-2 text-sm text-blue-100">Stay updated with SHSNEWS.live</p>
       </div>

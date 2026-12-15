@@ -2,7 +2,7 @@
   <section class="max-w-7xl mx-auto" aria-labelledby="hudl-highlights-heading">
     <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-gold">Sparta Athletics</p>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Sparta Athletics</p>
         <h1 id="hudl-highlights-heading" class="font-display mt-1 text-4xl font-semibold text-white">Hudl Highlights</h1>
         <p class="mt-2 text-slate-400">Recent highlights from Sparta teams.</p>
       </div>

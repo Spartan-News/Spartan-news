@@ -5,7 +5,7 @@
 @theme {
   --color-sparta-blue: #003366;
   --color-sparta-darkblue: #001f3f;
-  --color-sparta-gold: #FFC72C;
+  --color-sparta-sky: #7EB6D9;
   --color-sparta-accent: #0b4f8a;
   --font-sans: "Manrope", "Segoe UI", sans-serif;
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
@@ -77,8 +77,8 @@ body {
   border-color: #cbd5e1 !important;
 }
 
-:root:not(.dark) #route-content [class~="text-sparta-gold"] {
-  color: #946c00 !important;
+:root:not(.dark) #route-content [class~="text-sparta-sky"] {
+  color: #1e6394 !important;
 }
 
 :root:not(.dark) #route-content [class*="text-blue-400"],
@@ -112,38 +112,38 @@ body {
   min-height: 100vh;
   background:
     radial-gradient(880px 420px at 0% -12%, rgb(0 51 102 / 0.08), transparent 58%),
-    radial-gradient(640px 320px at 100% 0%, rgb(255 199 44 / 0.16), transparent 46%),
+    radial-gradient(640px 320px at 100% 0%, rgb(126 182 217 / 0.22), transparent 46%),
     #f3f6fb;
 }
 
 .dark .site-shell {
   background:
-    radial-gradient(760px 380px at 100% -8%, rgb(255 199 44 / 0.08), transparent 48%),
+    radial-gradient(760px 380px at 100% -8%, rgb(126 182 217 / 0.14), transparent 48%),
     radial-gradient(920px 520px at 0% -10%, rgb(0 51 102 / 0.55), transparent 56%),
     #020617;
 }
 
 .site-header {
   background:
-    linear-gradient(#ffc72c, #ffc72c) bottom / 100% 3px no-repeat,
+    linear-gradient(#7eb6d9, #7eb6d9) bottom / 100% 3px no-repeat,
     #003366;
   box-shadow: 0 16px 36px -24px rgb(0 20 40 / 80%);
 }
 
 .dark .site-header {
   background:
-    linear-gradient(#ffc72c, #ffc72c) bottom / 100% 3px no-repeat,
+    linear-gradient(#7eb6d9, #7eb6d9) bottom / 100% 3px no-repeat,
     #001f3f;
 }
 
 .site-footer {
-  border-top: 3px solid #ffc72c;
+  border-top: 3px solid #7eb6d9;
   background: #e8eef6;
 }
 
 .dark .site-footer {
   background: #020617;
-  border-top-color: #ffc72c;
+  border-top-color: #7eb6d9;
 }
 
 .media-card {
@@ -153,7 +153,7 @@ body {
 .player-frame {
   overflow: hidden;
   border-radius: 1rem;
-  border: 1px solid rgb(255 199 44 / 32%);
+  border: 1px solid rgb(126 182 217 / 40%);
   background:
     radial-gradient(420px 180px at 50% 40%, rgb(0 51 102 / 45%), transparent 70%),
     #041525;
@@ -250,12 +250,12 @@ dialog.video-dialog {
 
 .skip-to-content:focus-visible {
   transform: translateY(0);
-  outline: 3px solid #ffc72c;
+  outline: 3px solid #7eb6d9;
   outline-offset: 3px;
 }
 
 :where(a, button, input, select, textarea, iframe):focus-visible {
-  outline: 3px solid #ffc72c;
+  outline: 3px solid #7eb6d9;
   outline-offset: 3px;
   box-shadow: 0 0 0 2px #001e62;
 }
