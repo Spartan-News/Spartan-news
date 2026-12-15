@@ -63,27 +63,16 @@
     </template>
     <div v-else class="rounded-2xl border border-slate-800 bg-slate-900/50 py-12 text-center text-slate-300"><p>No past live streams found.</p></div>
 
-    <dialog v-if="activeVideo" ref="videoDialog" aria-labelledby="replay-dialog-title" @close="activeVideo = null" class="video-dialog w-[min(92vw,900px)] max-w-none max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-0 text-white shadow-2xl">
-      <div class="flex items-center justify-between gap-4 border-b border-slate-700 p-4">
-        <h2 id="replay-dialog-title" class="truncate text-lg font-bold">{{ activeVideo.title }}</h2>
-        <button type="button" autofocus @click="closeVideo" class="min-h-11 shrink-0 rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold text-white hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Close player</button>
-      </div>
-      <div class="p-3 sm:p-4">
-        <YouTubeEmbed :video-id="activeVideo.id" :title="activeVideo.title" :thumbnail="activeVideo.thumbnail" autoplay show-external-link />
-      </div>
-      <div class="max-h-40 overflow-y-auto p-4 text-sm text-slate-300">
-        <p class="whitespace-pre-line">{{ activeVideo.description || 'No description provided.' }}</p>
-      </div>
-    </dialog>
+    <VideoPlayerDialog v-if="activeVideo" :video="activeVideo" title-id="replay-dialog-title" @close="activeVideo = null" />
   </div>
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Play } from 'lucide-vue-next'
 import MediaSearchFilters from '../components/MediaSearchFilters.vue'
-import YouTubeEmbed from '../components/YouTubeEmbed.vue'
+import VideoPlayerDialog from '../components/VideoPlayerDialog.vue'
 import { filterMediaItems } from '../services/mediaFilters.js'
 
 const router = useRouter()
@@ -91,7 +80,6 @@ const videos = ref([])
 const isLoading = ref(true)
 const errorMessage = ref('')
 const activeVideo = ref(null)
-const videoDialog = ref(null)
 const draftFilters = ref({ query: '', fromDate: '', toDate: '' })
 const appliedFilters = ref({ ...draftFilters.value })
 const filteredVideos = computed(() => filterMediaItems(videos.value, appliedFilters.value))
@@ -131,19 +119,12 @@ async function fetchPastStreams() {
   } finally { isLoading.value = false }
 }
 
-async function playVideo(video) {
+function playVideo(video) {
   if (video.isLive) {
     router.push({ name: 'ActiveLive', query: { v: video.id } })
     return
   }
   activeVideo.value = video
-  await nextTick()
-  if (videoDialog.value && !videoDialog.value.open) videoDialog.value.showModal()
-}
-
-function closeVideo() {
-  if (videoDialog.value?.open) videoDialog.value.close()
-  else activeVideo.value = null
 }
 </script>
 

@@ -38,6 +38,7 @@ test('poster prefers an https thumbnail and otherwise uses the public hq image',
     'https://i.ytimg.com/vi/abcdefghijk/maxresdefault.jpg',
   );
   assert.equal(youtubePosterUrl(VIDEO_ID, 'http://example.com/thumb.jpg'), `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`);
+  assert.equal(youtubePosterUrl(VIDEO_ID, 'data:image/svg+xml,%3Csvg%3E'), 'data:image/svg+xml,%3Csvg%3E');
   assert.equal(youtubePosterUrl(VIDEO_ID), `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`);
 });
 

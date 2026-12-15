@@ -301,8 +301,7 @@ onUnmounted(() => {
             :key="`${broadcastStatus}-${currentLiveVideoId}`"
             :video-id="currentLiveVideoId"
             :title="liveStreamTitle || 'Spartan News live broadcast'"
-            :autoplay="broadcastStatus === 'live'"
-            :poster="broadcastStatus !== 'live'"
+            poster
             show-external-link
           />
 

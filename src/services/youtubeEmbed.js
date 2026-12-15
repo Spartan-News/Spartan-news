@@ -23,7 +23,7 @@ export function youtubeEmbedUrl(videoId, { autoplay = false } = {}) {
 }
 
 export function youtubePosterUrl(videoId, thumbnail = '') {
-  if (typeof thumbnail === 'string' && /^https:\/\//.test(thumbnail.trim())) {
+  if (typeof thumbnail === 'string' && /^(https:\/\/|data:image\/)/.test(thumbnail.trim())) {
     return thumbnail.trim();
   }
   const id = typeof videoId === 'string' ? videoId.trim() : '';

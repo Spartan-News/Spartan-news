@@ -10,6 +10,8 @@ const props = defineProps({
   poster: { type: Boolean, default: false },
   thumbnail: { type: String, default: '' },
   showExternalLink: { type: Boolean, default: false },
+  hidePosterTitle: { type: Boolean, default: false },
+  flush: { type: Boolean, default: false },
 });
 
 const started = ref(false);
@@ -41,9 +43,10 @@ function onFrameLoad() {
 </script>
 
 <template>
-  <div class="yt-embed">
+  <div class="yt-embed" :class="{ 'is-flush': flush }">
     <div
       class="player-stage"
+      :class="{ 'is-flush': flush }"
       :aria-busy="showPlayer && !frameReady ? 'true' : 'false'"
     >
       <p v-if="!safeId" class="yt-fallback">This video can’t be played here.</p>
@@ -60,7 +63,7 @@ function onFrameLoad() {
         <span class="yt-play" aria-hidden="true">
           <span class="yt-play__triangle"></span>
         </span>
-        <span class="yt-poster__title">{{ label }}</span>
+        <span v-if="!hidePosterTitle" class="yt-poster__title">{{ label }}</span>
       </button>
 
       <template v-else>
@@ -104,15 +107,26 @@ function onFrameLoad() {
   box-shadow: 0 22px 50px -32px rgb(0 20 40 / 85%);
 }
 
+.player-stage.is-flush {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .yt-frame,
 .yt-poster,
 .yt-loading,
 .yt-fallback {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.yt-frame {
+  background: #000;
 }
 
 .yt-poster {
@@ -216,6 +230,11 @@ function onFrameLoad() {
   margin-top: 0.85rem;
   font-size: 0.875rem;
   font-weight: 700;
+}
+
+.yt-embed.is-flush .yt-external {
+  margin-top: 0;
+  padding: 0.85rem 1rem 0.15rem;
 }
 
 .yt-external a {
