@@ -1,9 +1,10 @@
 <template>
   <section class="mx-auto max-w-3xl py-6 sm:py-12" aria-labelledby="not-found-title">
-    <div class="overflow-hidden rounded-3xl border border-slate-700/70 bg-slate-900 shadow-2xl">
+    <div class="not-found-card overflow-hidden rounded-3xl border border-slate-700/70 bg-slate-900 shadow-2xl">
       <div class="not-found-band" aria-hidden="true"></div>
+      <div class="not-found-ornaments" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="px-6 py-10 text-center sm:px-12 sm:py-14">
-        <p class="text-sm font-bold uppercase tracking-[0.22em] text-sparta-sky">404 · Off the air</p>
+        <p class="text-sm font-bold uppercase tracking-[0.22em] text-sparta-sky">404 · Merry Christmas</p>
         <p class="not-found-code" aria-hidden="true">404</p>
         <h1 id="not-found-title" class="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
           This page isn’t on the broadcast.
@@ -28,10 +29,35 @@
 </template>
 
 <style scoped>
-.not-found-band {
-  height: 6px;
-  background: linear-gradient(90deg, #003366, #7eb6d9 52%, #003366);
+.not-found-card {
+  position: relative;
 }
+
+.not-found-band {
+  height: 14px;
+  background:
+    radial-gradient(circle at 12px 8px, #d64550 4px, transparent 5px) 0 0 / 28px 14px repeat-x,
+    radial-gradient(circle at 24px 8px, #7eb6d9 3px, transparent 4px) 0 0 / 28px 14px repeat-x,
+    linear-gradient(#1f7a4d, #1f7a4d);
+}
+
+.not-found-ornaments {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  padding-top: 0.35rem;
+}
+
+.not-found-ornaments span {
+  width: 18px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d64550;
+  box-shadow: 0 -10px 0 -6px #1f7a4d;
+}
+
+.not-found-ornaments span:nth-child(2) { background: #7eb6d9; }
+.not-found-ornaments span:nth-child(3) { background: #fff; }
 
 .not-found-code {
   margin-top: 0.35rem;
