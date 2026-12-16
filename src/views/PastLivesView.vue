@@ -46,7 +46,7 @@
           </div>
           <div class="p-5">
             <h2 class="line-clamp-2 text-base font-semibold text-white">{{ video.title }}</h2>
-            <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300">{{ video.description || 'No description available.' }}</p>
+            <p v-if="blurb(video)" class="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300">{{ blurb(video) }}</p>
             <button type="button" @click="playVideo(video)" :aria-label="`Watch replay: ${video.title}`" class="mt-4 min-h-11 rounded-full bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Watch replay</button>
           </div>
         </article>
@@ -61,7 +61,7 @@
         <button type="button" :disabled="currentPage >= pageCount" @click="currentPage++" class="min-h-11 rounded-lg border border-slate-600 px-4 py-2 font-bold text-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white">Next</button>
       </nav>
     </template>
-    <div v-else class="rounded-2xl border border-slate-800 bg-slate-900/50 py-12 text-center text-slate-300"><p>No past live streams found.</p></div>
+    <div v-else-if="!errorMessage" class="rounded-2xl border border-slate-800 bg-slate-900/50 py-12 text-center text-slate-300"><p>No past live streams found.</p></div>
 
     <VideoPlayerDialog v-if="activeVideo" :video="activeVideo" title-id="replay-dialog-title" @close="activeVideo = null" />
   </div>
@@ -74,6 +74,7 @@ import { Play } from 'lucide-vue-next'
 import MediaSearchFilters from '../components/MediaSearchFilters.vue'
 import VideoPlayerDialog from '../components/VideoPlayerDialog.vue'
 import { filterMediaItems } from '../services/mediaFilters.js'
+import { meaningfulDescription } from '../services/videoText.js'
 
 const router = useRouter()
 const videos = ref([])
@@ -93,6 +94,7 @@ const API_BASE_URL = import.meta.env.VITE_WORKER_URL || 'https://noti.router.app
 
 onMounted(fetchPastStreams)
 
+function blurb(video) { return meaningfulDescription(video?.title, video?.description) }
 function applyFilters() { appliedFilters.value = { ...draftFilters.value }; currentPage.value = 1 }
 function clearFilters() { draftFilters.value = { query: '', fromDate: '', toDate: '' }; applyFilters() }
 
