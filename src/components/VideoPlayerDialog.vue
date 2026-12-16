@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import YouTubeEmbed from './YouTubeEmbed.vue';
+import { meaningfulDescription } from '../services/videoText.js';
 
 const props = defineProps({
   video: { type: Object, required: true },
@@ -12,10 +13,7 @@ const dialog = ref(null);
 
 const title = computed(() => props.video?.title?.trim() || 'Spartan News video');
 const description = computed(() => props.video?.description?.trim() || '');
-const showDescription = computed(() => {
-  if (!description.value) return false;
-  return description.value.toLowerCase() !== title.value.toLowerCase();
-});
+const blurb = computed(() => meaningfulDescription(title.value, description.value));
 
 onMounted(() => {
   dialog.value?.showModal();
@@ -53,7 +51,7 @@ function onDialogClick(event) {
         flush
         show-external-link
       />
-      <p v-if="showDescription" class="video-dialog__description">{{ description }}</p>
+      <p v-if="blurb" class="video-dialog__description">{{ blurb }}</p>
     </dialog>
   </Teleport>
 </template>
@@ -70,10 +68,8 @@ function onDialogClick(event) {
 .video-dialog__title {
   margin: 0;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   color: #fff;
+  text-wrap: balance;
   font-size: 1.05rem;
   font-weight: 750;
 }
