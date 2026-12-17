@@ -302,6 +302,7 @@ onUnmounted(() => {
             :video-id="currentLiveVideoId"
             :title="liveStreamTitle || 'Spartan News live broadcast'"
             poster
+            high-priority
             show-external-link
           />
 

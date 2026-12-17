@@ -12,6 +12,7 @@ const props = defineProps({
   showExternalLink: { type: Boolean, default: false },
   hidePosterTitle: { type: Boolean, default: false },
   flush: { type: Boolean, default: false },
+  highPriority: { type: Boolean, default: false },
 });
 
 const started = ref(false);
@@ -58,7 +59,16 @@ function onFrameLoad() {
         :aria-label="`Play video: ${label}`"
         @click="startPlayback"
       >
-        <img v-if="posterUrl" :src="posterUrl" alt="" class="yt-poster__image" />
+        <img
+          v-if="posterUrl"
+          :src="posterUrl"
+          alt=""
+          width="640"
+          height="360"
+          :decoding="highPriority ? 'sync' : 'async'"
+          :fetchpriority="highPriority ? 'high' : undefined"
+          class="yt-poster__image"
+        />
         <span class="yt-poster__shade" aria-hidden="true"></span>
         <span class="yt-play" aria-hidden="true">
           <span class="yt-play__triangle"></span>

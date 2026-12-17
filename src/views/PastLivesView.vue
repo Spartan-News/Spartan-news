@@ -33,10 +33,10 @@
         </label>
       </div>
       <div v-if="filteredVideos.length" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <article v-for="video in pageVideos" :key="video.id" class="media-card group overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-800/80 shadow-lg">
+        <article v-for="(video, index) in pageVideos" :key="video.id" class="media-card group overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-800/80 shadow-lg">
           <div class="relative aspect-video overflow-hidden bg-slate-900">
             <button type="button" tabindex="-1" aria-hidden="true" class="block h-full w-full" @click="playVideo(video)">
-              <img :src="video.thumbnail" alt="" width="640" height="360" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <img :src="video.thumbnail" alt="" v-bind="cardImageAttrs(index)" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
               <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></span>
               <span class="pointer-events-none absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[#003366] shadow-lg">
                 <Play class="h-5 w-5 fill-current" />
@@ -73,6 +73,7 @@ import { useRouter } from 'vue-router'
 import { Play } from 'lucide-vue-next'
 import MediaSearchFilters from '../components/MediaSearchFilters.vue'
 import VideoPlayerDialog from '../components/VideoPlayerDialog.vue'
+import { cardImageAttrs } from '../services/imagePriority.js'
 import { filterMediaItems } from '../services/mediaFilters.js'
 import { meaningfulDescription } from '../services/videoText.js'
 
