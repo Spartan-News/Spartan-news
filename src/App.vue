@@ -189,9 +189,12 @@ onBeforeUnmount(() => {
       <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
         <div class="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-start">
           <router-link to="/" class="flex items-center gap-3 rounded-xl">
-            <img 
-              src="https://unavatar.io/youtube/spartannewsdaily8847" 
+            <img
+              src="https://unavatar.io/youtube/spartannewsdaily8847"
               alt=""
+              width="44"
+              height="44"
+              decoding="async"
               class="w-11 h-11 rounded-full border-2 border-sparta-sky object-cover shadow-md"
             />
             <div>
