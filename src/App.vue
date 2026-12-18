@@ -1,19 +1,24 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { Radio, Tv, History, Sun, Moon, Trophy, Mail, Play } from 'lucide-vue-next';
 import { useTheme } from './services/theme.js';
 import { initNotifications } from './services/notifications.js';
+import { pageTitle } from './services/pageTitle.js';
 import CookieConsent from './components/CookieConsent.vue';
 
 const { isDark, initTheme, toggleTheme } = useTheme();
 const isBrowser = ref(true);
 const route = useRoute();
+const router = useRouter();
 const navElement = ref(null);
 const navCluster = ref(null);
 const menuElement = ref(null);
 const desktopTheme = ref(null);
 const navWide = ref(typeof window !== 'undefined' && window.matchMedia('(min-width: 1100px)').matches);
+const menuOpen = ref(false);
+const routeAnnouncement = ref('');
+let announceRouteChanges = false;
 const indicatorReady = ref(false);
 const navIndicator = ref({ left: 0, width: 0, visible: false });
 const sectionNames = {
@@ -30,6 +35,7 @@ let observedClusterWidth = 0;
 let measureLock = false;
 let measureAgain = false;
 let lastMeasureKey = '';
+let neededRowWidth = 0;
 
 async function updateNavIndicator() {
   await nextTick();
@@ -51,6 +57,8 @@ async function updateNavIndicator() {
 }
 
 function linkRowWidth(menu) {
+  const items = [...menu.querySelectorAll('.nav-item')];
+  const previousItems = items.map((item) => item.style.width);
   const previous = {
     popover: menu.getAttribute('popover'),
     position: menu.style.position,
@@ -65,7 +73,11 @@ function linkRowWidth(menu) {
   menu.style.width = 'max-content';
   menu.style.display = 'flex';
   menu.style.flexWrap = 'nowrap';
+  for (const item of items) item.style.width = 'max-content';
   const needed = menu.scrollWidth;
+  items.forEach((item, index) => {
+    item.style.width = previousItems[index];
+  });
   menu.style.position = previous.position;
   menu.style.visibility = previous.visibility;
   menu.style.width = previous.width;
@@ -84,17 +96,26 @@ function measureNav() {
   const cluster = navCluster.value;
   const menu = menuElement.value;
   if (!cluster || !menu) return;
-  if (menu.matches?.(':popover-open')) return;
 
   const themeWidth = desktopTheme.value?.offsetParent ? desktopTheme.value.offsetWidth + 12 : 0;
   const available = cluster.clientWidth - themeWidth;
   if (available <= 0) return;
+
+  if (menu.matches?.(':popover-open')) {
+    if (neededRowWidth > 0 && neededRowWidth <= available + 1) {
+      menu.hidePopover();
+      if (!navWide.value) navWide.value = true;
+      updateNavIndicator();
+    }
+    return;
+  }
 
   const key = `${Math.round(available)}:${Math.round(themeWidth)}`;
   if (key === lastMeasureKey) return;
 
   measureLock = true;
   const needed = linkRowWidth(menu);
+  neededRowWidth = needed;
   const wide = needed > 0 && needed <= available + 1;
   if (wide !== navWide.value) navWide.value = wide;
   lastMeasureKey = key;
@@ -111,6 +132,32 @@ function closeNavMenu() {
   const menu = menuElement.value;
   if (menu?.matches?.(':popover-open')) menu.hidePopover();
 }
+
+function onMenuToggle(event) {
+  if (navWide.value) {
+    menuOpen.value = false;
+    return;
+  }
+  const state = event?.newState;
+  if (state === 'open' || state === 'closed') {
+    menuOpen.value = state === 'open';
+    return;
+  }
+  menuOpen.value = Boolean(menuElement.value?.matches?.(':popover-open'));
+}
+
+watch(navWide, (wide) => {
+  if (wide) menuOpen.value = false;
+});
+
+router.isReady().then(() => {
+  announceRouteChanges = true;
+});
+
+router.afterEach((to) => {
+  if (!announceRouteChanges) return;
+  routeAnnouncement.value = pageTitle(to.name);
+});
 
 function onMenuClick(event) {
   if (event.target instanceof Element && event.target.closest('a')) closeNavMenu();
@@ -182,6 +229,7 @@ onBeforeUnmount(() => {
       <span v-for="flake in 16" :key="flake" class="snowflake" :style="{ '--i': flake }"></span>
     </div>
     <a href="#route-content" class="skip-to-content">Skip to main content</a>
+    <p class="sr-only" aria-live="polite" aria-atomic="true">{{ routeAnnouncement }}</p>
     <header class="site-header sticky top-0 z-50 text-white">
       <div class="holiday-frost" aria-hidden="true">
         <span v-for="dot in 12" :key="dot"></span>
@@ -230,6 +278,7 @@ onBeforeUnmount(() => {
               class="nav-menu-button"
               popovertarget="site-menu"
               aria-controls="site-menu"
+              :aria-expanded="menuOpen"
             >
               <span>Menu</span>
               <span v-if="currentSection" class="nav-menu-current">{{ currentSection }}</span>
@@ -240,6 +289,7 @@ onBeforeUnmount(() => {
               class="nav-menu"
               :popover="navWide ? undefined : 'auto'"
               @click="onMenuClick"
+              @toggle="onMenuToggle"
             >
             <span
               class="nav-active-indicator"

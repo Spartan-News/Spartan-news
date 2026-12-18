@@ -9,7 +9,8 @@
       <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sky-400 hover:text-sky-300">View Sparta on Hudl</a>
     </header>
 
-    <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div v-if="loading" role="status" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <p class="sr-only">Loading Hudl highlights...</p>
       <div v-for="n in 6" :key="n" class="h-52 rounded-xl bg-slate-800/60 animate-pulse border border-slate-700/50"></div>
     </div>
     <div v-else-if="highlights.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
