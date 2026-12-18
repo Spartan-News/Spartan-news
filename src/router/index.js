@@ -11,6 +11,7 @@ import ShortUrlView from '../views/ShortUrlView.vue'
 import HudlHighlightsView from '../views/HudlHighlightsView.vue'
 import TermsView from '../views/TermsView.vue'
 import CookiePolicyView from '../views/CookiePolicyView.vue'
+import { applyPageTitle } from '../services/pageTitle.js'
 
 const routes = [
   { path: '/', name: 'Home', component: HomeNewsView },
@@ -60,5 +61,9 @@ const router = createRouter({
 function motion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 }
+
+router.afterEach((to) => {
+  applyPageTitle(to.name)
+})
 
 export default router

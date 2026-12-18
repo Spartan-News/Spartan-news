@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import YouTubeEmbed from './YouTubeEmbed.vue';
 import { meaningfulDescription } from '../services/videoText.js';
 
@@ -10,18 +10,33 @@ const props = defineProps({
 
 const emit = defineEmits(['close']);
 const dialog = ref(null);
+let triggerElement = null;
+let closeFinished = false;
 
 const title = computed(() => props.video?.title?.trim() || 'Spartan News video');
 const description = computed(() => props.video?.description?.trim() || '');
 const blurb = computed(() => meaningfulDescription(title.value, description.value));
 
 onMounted(() => {
+  const active = document.activeElement;
+  triggerElement = active instanceof HTMLElement ? active : null;
   dialog.value?.showModal();
 });
 
+function finishClose() {
+  if (closeFinished) return;
+  closeFinished = true;
+  const trigger = triggerElement;
+  triggerElement = null;
+  emit('close');
+  nextTick(() => {
+    if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+  });
+}
+
 function close() {
   if (dialog.value?.open) dialog.value.close();
-  else emit('close');
+  else finishClose();
 }
 
 function onDialogClick(event) {
@@ -35,7 +50,7 @@ function onDialogClick(event) {
       ref="dialog"
       class="video-dialog"
       :aria-labelledby="titleId"
-      @close="emit('close')"
+      @close="finishClose"
       @click="onDialogClick"
     >
       <div class="video-dialog__bar">
