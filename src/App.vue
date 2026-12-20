@@ -6,6 +6,7 @@ import { useTheme } from './services/theme.js';
 import { initNotifications } from './services/notifications.js';
 import { pageTitle } from './services/pageTitle.js';
 import CookieConsent from './components/CookieConsent.vue';
+import StatusBadge from './components/StatusBadge.vue';
 
 const { isDark, initTheme, toggleTheme } = useTheme();
 const isBrowser = ref(true);
@@ -379,6 +380,7 @@ onBeforeUnmount(() => {
         <p class="font-display text-2xl text-sparta-blue dark:text-white">Spartan News</p>
         <p class="holiday-note">Happy Holidays from Spartan News</p>
         <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Sparta Senior High School · Live Streaming & Broadcast Club</p>
+        <StatusBadge />
         <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-4 text-[11px] text-slate-500">
           <span>Built for Spartan News Network • Sparta, Michigan</span>
           <span>•</span>
