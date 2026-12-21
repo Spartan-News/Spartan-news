@@ -1,17 +1,18 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeNewsView from '../views/HomeNewsView.vue'
-import ActiveLiveView from '../views/ActiveLiveView.vue'
-import PastLivesView from '../views/PastLivesView.vue'
-import ScoreboardView from '../views/ScoreboardView.vue'
-import SubscribeView from '../views/SubscribeView.vue'
-import AdminUsersView from '../views/AdminUsersView.vue'
-import AdminScheduleView from '../views/AdminScheduleView.vue'
-import NotFoundView from '../views/NotFoundView.vue'
-import ShortUrlView from '../views/ShortUrlView.vue'
-import HudlHighlightsView from '../views/HudlHighlightsView.vue'
-import TermsView from '../views/TermsView.vue'
-import CookiePolicyView from '../views/CookiePolicyView.vue'
 import { applyPageTitle } from '../services/pageTitle.js'
+
+const ActiveLiveView = () => import('../views/ActiveLiveView.vue')
+const PastLivesView = () => import('../views/PastLivesView.vue')
+const ScoreboardView = () => import('../views/ScoreboardView.vue')
+const SubscribeView = () => import('../views/SubscribeView.vue')
+const AdminUsersView = () => import('../views/AdminUsersView.vue')
+const AdminScheduleView = () => import('../views/AdminScheduleView.vue')
+const NotFoundView = () => import('../views/NotFoundView.vue')
+const ShortUrlView = () => import('../views/ShortUrlView.vue')
+const HudlHighlightsView = () => import('../views/HudlHighlightsView.vue')
+const TermsView = () => import('../views/TermsView.vue')
+const CookiePolicyView = () => import('../views/CookiePolicyView.vue')
 
 const routes = [
   { path: '/', name: 'Home', component: HomeNewsView },
