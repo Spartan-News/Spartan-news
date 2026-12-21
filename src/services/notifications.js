@@ -1,6 +1,14 @@
-import OneSignal from '@onesignal/capacitor-plugin';
-
 let oneSignalInitPromise;
+let oneSignalLoader;
+
+const loadOneSignal = () => {
+  if (!oneSignalLoader) {
+    oneSignalLoader = import('@onesignal/capacitor-plugin').then((mod) => mod.default);
+  }
+  return oneSignalLoader;
+};
+
+const isNativeApp = () => Boolean(window?.Capacitor?.isNativePlatform?.());
 
 export const initNotifications = () => {
   if (!oneSignalInitPromise) oneSignalInitPromise = initializeOneSignal();
@@ -11,7 +19,8 @@ const initializeOneSignal = async () => {
   try {
     const appId = import.meta.env.VITE_ONESIGNAL_APP_ID;
 
-    if (window?.Capacitor?.isNativePlatform?.() && appId) {
+    if (isNativeApp() && appId) {
+      const OneSignal = await loadOneSignal();
       await OneSignal.initialize(appId);
       if (window.Capacitor.getPlatform?.() === 'ios') {
         await OneSignal.LiveActivities.setupDefault();
@@ -34,7 +43,7 @@ const initializeOneSignal = async () => {
 };
 
 export const canPinToLockScreen = () => {
-  return Boolean(window?.Capacitor?.isNativePlatform?.());
+  return isNativeApp();
 };
 
 export const getPinnedIds = () => {
@@ -111,9 +120,10 @@ export const setScoreAlerts = async (enabled) => {
 
 export const startGameLiveActivity = async (activityId, homeScore, awayScore, clock, game = {}) => {
   try {
-    if (!window?.Capacitor?.isNativePlatform?.()) return false;
+    if (!isNativeApp()) return false;
     await initNotifications();
 
+    const OneSignal = await loadOneSignal();
     const title = `${game.sport || 'Spartan'} vs. ${game.opponent || 'Opponent'}`;
     const content = {
       spartanScore: Number(homeScore) || 0,
@@ -144,12 +154,13 @@ export const startGameLiveActivity = async (activityId, homeScore, awayScore, cl
 };
 
 const stopGameLiveActivity = async (game) => {
-  if (!window?.Capacitor?.isNativePlatform?.()) return;
+  if (!isNativeApp()) return;
   if (window.Capacitor.getPlatform?.() === 'ios') {
     // OneSignal does not expose an end method for its default ActivityKit type;
     // the server sends the authoritative end when the game reaches FINAL.
     return;
   }
+  const OneSignal = await loadOneSignal();
   const subscriptionId = await OneSignal.User.pushSubscription.getIdAsync();
   if (!subscriptionId) return;
   await fetch(`${import.meta.env.VITE_WORKER_URL || 'https://noti.router.app.shsnews.live'}/unpin`, {
