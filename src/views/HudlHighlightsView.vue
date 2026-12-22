@@ -25,7 +25,20 @@
         </div>
       </a>
     </div>
-    <p v-else-if="error" role="status" class="rounded-xl border border-slate-800 bg-slate-900/50 p-5 text-sm text-slate-400">Hudl highlights are temporarily unavailable. Visit Sparta on Hudl to see the latest videos.</p>
+    <div v-else-if="error" role="status" class="rounded-xl border border-slate-800 bg-slate-900/50 p-5 text-sm text-slate-400">
+      <p>Hudl highlights are temporarily unavailable. Visit Sparta on Hudl to see the latest videos.</p>
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-sky-400 hover:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Sparta on Hudl</a>
+        <button
+          type="button"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+          :disabled="loading"
+          @click="retryHighlights"
+        >
+          Try again
+        </button>
+      </div>
+    </div>
     <p v-else class="rounded-xl border border-slate-800 bg-slate-900/50 p-5 text-sm text-slate-400">No Hudl highlights have been published yet. Check back for new plays.</p>
   </section>
 </template>
@@ -54,6 +67,13 @@ async function loadHighlights() {
   } finally {
     loading.value = false
   }
+}
+
+function retryHighlights() {
+  if (loading.value) return
+  error.value = false
+  loading.value = true
+  loadHighlights()
 }
 
 function formatDate(value) {

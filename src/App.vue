@@ -386,7 +386,7 @@ onBeforeUnmount(() => {
           <span>•</span>
           <span>Designed & Coded by Peyton Gordon</span>
           <span>•</span>
-          <a href="/sitemap.xml" target="_blank" class="hover:underline text-blue-600 dark:text-blue-400">Sitemap</a>
+          <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="hover:underline text-blue-600 dark:text-blue-400">Sitemap</a>
           <span>•</span>
           <router-link to="/terms" class="hover:underline text-blue-600 dark:text-blue-400">Terms</router-link>
           <span>•</span>
