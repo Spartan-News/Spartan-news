@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { isYouTubeVideoId } from '../services/liveStatus.js';
-import { youtubeEmbedUrl, youtubePosterUrl, youtubeWatchUrl } from '../services/youtubeEmbed.js';
+import { nextYouTubePosterSrc, youtubeEmbedUrl, youtubePosterUrl, youtubeWatchUrl } from '../services/youtubeEmbed.js';
 
 const props = defineProps({
   videoId: { type: String, required: true },
@@ -17,6 +17,8 @@ const props = defineProps({
 
 const started = ref(false);
 const frameReady = ref(false);
+const posterSrc = ref('');
+const posterHidden = ref(false);
 
 const safeId = computed(() => (isYouTubeVideoId(props.videoId) ? props.videoId.trim() : ''));
 const showPlayer = computed(() => Boolean(safeId.value) && (props.autoplay || !props.poster || started.value));
@@ -34,12 +36,26 @@ watch(() => [props.videoId, props.autoplay, props.poster], () => {
   frameReady.value = false;
 });
 
+watch(posterUrl, (url) => {
+  posterSrc.value = url;
+  posterHidden.value = false;
+}, { immediate: true });
+
 function startPlayback() {
   started.value = true;
 }
 
 function onFrameLoad() {
   frameReady.value = true;
+}
+
+function onPosterError() {
+  const next = nextYouTubePosterSrc(posterSrc.value, safeId.value);
+  if (next) {
+    posterSrc.value = next;
+    return;
+  }
+  posterHidden.value = true;
 }
 </script>
 
@@ -60,14 +76,15 @@ function onFrameLoad() {
         @click="startPlayback"
       >
         <img
-          v-if="posterUrl"
-          :src="posterUrl"
+          v-if="posterSrc && !posterHidden"
+          :src="posterSrc"
           alt=""
           width="640"
           height="360"
           :decoding="highPriority ? 'sync' : 'async'"
           :fetchpriority="highPriority ? 'high' : undefined"
           class="yt-poster__image"
+          @error="onPosterError"
         />
         <span class="yt-poster__shade" aria-hidden="true"></span>
         <span class="yt-play" aria-hidden="true">
@@ -253,7 +270,11 @@ function onFrameLoad() {
   text-underline-offset: 3px;
 }
 
-:global(.dark) .yt-external a {
+:global(.dark .yt-external a) {
+  color: #93c5fd;
+}
+
+:global(dialog.video-dialog .yt-external a) {
   color: #93c5fd;
 }
 

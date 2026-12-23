@@ -256,7 +256,7 @@ body {
   box-shadow: 0 22px 50px -32px rgb(0 20 40 / 85%);
 }
 
-:root:not(.dark) #route-content .player-frame :is(h3, p, svg) {
+:root:not(.dark) #route-content .player-frame :is(h2, h3, p, svg) {
   color: #e2e8f0 !important;
 }
 
