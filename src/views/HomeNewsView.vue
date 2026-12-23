@@ -14,6 +14,14 @@
 
     <div v-if="errorMessage" role="alert" class="bg-red-900/40 border border-red-700 text-red-200 p-4 rounded-xl mb-6">
       <p class="font-medium">{{ errorMessage }}</p>
+      <button
+        type="button"
+        class="mt-3 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+        :disabled="isLoading"
+        @click="retryVideos"
+      >
+        Try again
+      </button>
     </div>
 
     <div v-if="isLoading" role="status" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -134,7 +142,6 @@ async function refreshLiveStatus() {
 
 async function fetchVideos() {
   isLoading.value = true
-  errorMessage.value = ''
   try {
     const response = await fetch(`${API_BASE_URL}/youtube-feed?handle=spartannewsdaily8847`)
     if (!response.ok) throw new Error(`Failed to fetch videos (Status ${response.status})`)
@@ -142,12 +149,19 @@ async function fetchVideos() {
     if (data.error) {
       console.error('YouTube feed error:', data.error)
       errorMessage.value = 'Unable to load YouTube videos. Please try again later.'
+    } else {
+      errorMessage.value = ''
     }
     videos.value = Array.isArray(data.items) ? data.items : []
   } catch (err) {
     console.error('Error loading YouTube feed:', err)
     errorMessage.value = 'Unable to load YouTube videos. Please try again later.'
   } finally { isLoading.value = false }
+}
+
+function retryVideos() {
+  if (isLoading.value) return
+  fetchVideos()
 }
 
 function playVideo(video) {

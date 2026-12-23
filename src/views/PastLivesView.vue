@@ -6,7 +6,17 @@
       <p class="text-slate-400 mt-2">Watch archived live broadcasts, sports events, and stream replays.</p>
     </header>
 
-    <div v-if="errorMessage" role="alert" class="mb-6 rounded-xl border border-red-700 bg-red-900/40 p-4 text-red-200"><p class="font-medium">{{ errorMessage }}</p></div>
+    <div v-if="errorMessage" role="alert" class="mb-6 rounded-xl border border-red-700 bg-red-900/40 p-4 text-red-200">
+      <p class="font-medium">{{ errorMessage }}</p>
+      <button
+        type="button"
+        class="mt-3 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+        :disabled="isLoading"
+        @click="retryPastStreams"
+      >
+        Try again
+      </button>
+    </div>
     <div v-if="isLoading" role="status" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       <p class="sr-only">Loading past streams...</p>
       <div v-for="n in 6" :key="n" class="h-72 animate-pulse rounded-2xl border border-slate-700/60 bg-slate-800/70"></div>
@@ -101,7 +111,6 @@ function clearFilters() { draftFilters.value = { query: '', fromDate: '', toDate
 
 async function fetchPastStreams() {
   isLoading.value = true
-  errorMessage.value = ''
   try {
     const response = await fetch(`${API_BASE_URL}/youtube-feed?handle=SpartanNewsLive`)
     if (!response.ok) throw new Error(`Failed to fetch live streams (Status ${response.status})`)
@@ -109,6 +118,8 @@ async function fetchPastStreams() {
     if (data.error) {
       console.error('YouTube feed error:', data.error)
       errorMessage.value = 'Unable to load past live streams.'
+    } else {
+      errorMessage.value = ''
     }
     const rawItems = Array.isArray(data.items) ? data.items : []
     const replays = rawItems.filter((item) => {
@@ -120,6 +131,11 @@ async function fetchPastStreams() {
     console.error('Error loading past streams:', err)
     errorMessage.value = 'Unable to load past live streams.'
   } finally { isLoading.value = false }
+}
+
+function retryPastStreams() {
+  if (isLoading.value) return
+  fetchPastStreams()
 }
 
 function playVideo(video) {
