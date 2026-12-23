@@ -250,7 +250,7 @@ onUnmounted(() => {
         @click="filterCategory = 'all'; activeGameIndex = 0; nextTick(checkScrollOverflow)" 
         class="min-h-11 px-3 py-1.5 rounded-lg transition"
         :aria-pressed="filterCategory === 'all'"
-        :class="filterCategory === 'all' ? 'bg-sparta-blue text-white shadow' : 'text-slate-400 hover:text-white'"
+        :class="filterCategory === 'all' ? 'bg-sparta-blue text-white shadow' : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'"
       >
         All Games
       </button>
@@ -259,7 +259,7 @@ onUnmounted(() => {
         @click="filterCategory = 'live'; activeGameIndex = 0; nextTick(checkScrollOverflow)" 
         class="min-h-11 px-3 py-1.5 rounded-lg transition flex items-center gap-1"
         :aria-pressed="filterCategory === 'live'"
-        :class="filterCategory === 'live' ? 'bg-red-600 text-white shadow' : 'text-slate-400 hover:text-white'"
+        :class="filterCategory === 'live' ? 'bg-red-600 text-white shadow' : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'"
       >
         <span aria-hidden="true" class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span> Live
       </button>
@@ -268,7 +268,7 @@ onUnmounted(() => {
         @click="filterCategory = 'upcoming'; activeGameIndex = 0; nextTick(checkScrollOverflow)" 
         class="min-h-11 px-3 py-1.5 rounded-lg transition"
         :aria-pressed="filterCategory === 'upcoming'"
-        :class="filterCategory === 'upcoming' ? 'bg-sparta-blue text-white shadow' : 'text-slate-400 hover:text-white'"
+        :class="filterCategory === 'upcoming' ? 'bg-sparta-blue text-white shadow' : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'"
       >
         Upcoming
       </button>
@@ -277,7 +277,7 @@ onUnmounted(() => {
         @click="filterCategory = 'final'; activeGameIndex = 0; nextTick(checkScrollOverflow)" 
         class="min-h-11 px-3 py-1.5 rounded-lg transition"
         :aria-pressed="filterCategory === 'final'"
-        :class="filterCategory === 'final' ? 'bg-sparta-blue text-white shadow' : 'text-slate-400 hover:text-white'"
+        :class="filterCategory === 'final' ? 'bg-sparta-blue text-white shadow' : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'"
       >
         Final
       </button>
@@ -299,10 +299,14 @@ onUnmounted(() => {
         aria-labelledby="score-alerts-label"
         aria-describedby="score-alerts-description"
         :aria-checked="alertsOn"
-        class="relative w-11 h-6 rounded-full transition flex-shrink-0 disabled:opacity-60"
-        :class="alertsOn ? 'bg-emerald-600' : 'bg-slate-700'"
+        class="inline-flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded-full disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
       >
-        <span class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform" :class="alertsOn ? 'translate-x-5' : ''"></span>
+        <span
+          class="relative block h-6 w-11 rounded-full transition"
+          :class="alertsOn ? 'bg-emerald-600' : 'bg-slate-700'"
+        >
+          <span class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white transition-transform" :class="alertsOn ? 'translate-x-5' : ''"></span>
+        </span>
       </button>
     </div>
     <p v-if="alertsMsg" class="text-xs text-amber-400 font-semibold text-center">{{ alertsMsg }}</p>
@@ -315,7 +319,7 @@ onUnmounted(() => {
         v-if="canScrollLeft"
         @click="scrollTabs('left')"
         aria-label="Scroll game list left"
-        class="absolute left-0 z-10 p-1.5 bg-slate-900/90 border border-slate-700 text-white rounded-full shadow-lg backdrop-blur hover:bg-sparta-blue transition -ml-2"
+        class="absolute left-0 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-lg hover:bg-sparta-blue hover:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-sparta-blue transition -ml-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
         title="Scroll Left"
       >
         <ChevronLeft class="w-4 h-4" />
@@ -325,18 +329,19 @@ onUnmounted(() => {
       <div 
         ref="tabsContainer"
         @scroll="checkScrollOverflow"
-        class="flex gap-2 overflow-x-auto py-1 px-1 scrollbar-none w-full scroll-smooth"
+        class="flex gap-2 overflow-x-auto py-1 scrollbar-none w-full scroll-smooth"
+        :class="canScrollLeft || canScrollRight ? 'px-12' : 'px-1'"
       >
         <button
           type="button"
           v-for="(game, idx) in filteredGames"
           :key="game.id"
           @click="activeGameIndex = idx"
-          class="px-3.5 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 border flex-shrink-0"
+          class="min-h-11 px-3.5 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 border flex-shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
           :aria-pressed="activeGameIndex === idx"
           :class="activeGameIndex === idx 
             ? 'bg-sparta-blue border-blue-500 text-white shadow-lg' 
-            : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'"
+            : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'"
         >
           <span aria-hidden="true" class="w-2 h-2 rounded-full" :class="game.isLive ? 'bg-red-500 animate-pulse' : (game.isFuture ? 'bg-blue-400' : 'bg-slate-600')"></span>
           {{ game.sport }} vs {{ game.opponent }} ({{ game.level }})
@@ -350,7 +355,7 @@ onUnmounted(() => {
         v-if="canScrollRight"
         @click="scrollTabs('right')"
         aria-label="Scroll game list right"
-        class="absolute right-0 z-10 p-1.5 bg-slate-900/90 border border-slate-700 text-white rounded-full shadow-lg backdrop-blur hover:bg-sparta-blue transition -mr-2"
+        class="absolute right-0 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-lg hover:bg-sparta-blue hover:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-sparta-blue transition -mr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
         title="Scroll Right"
       >
         <ChevronRight class="w-4 h-4" />
