@@ -11,6 +11,7 @@ const expected = {
   Subscribe: 'Subscribe | Spartan News',
   Terms: 'Terms of Service | Spartan News',
   CookiePolicy: 'Cookie Policy | Spartan News',
+  Polls: 'Student Polls | Spartan News',
   NotFound: 'Page Not Found | Spartan News',
   ShortUrl: 'Short URL | Spartan News',
   AdminUsers: 'Admin Access | Spartan News',

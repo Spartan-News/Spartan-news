@@ -21,6 +21,7 @@ const lazyViews = [
   'HudlHighlightsView',
   'TermsView',
   'CookiePolicyView',
+  'PollsView',
 ];
 
 const expectedRoutes = [
@@ -32,6 +33,7 @@ const expectedRoutes = [
   { path: '/highlights', name: 'Highlights' },
   { path: '/terms', name: 'Terms' },
   { path: '/cookie-policy', name: 'CookiePolicy' },
+  { path: '/polls', name: 'Polls' },
   { path: '/subscribe', name: 'Subscribe' },
   { path: '/admin/users', name: 'AdminUsers' },
   { path: '/admin/schedule', name: 'AdminSchedule' },

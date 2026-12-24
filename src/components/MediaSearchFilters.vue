@@ -16,7 +16,7 @@ const sport = defineModel('sport', { default: 'all' });
 <template>
   <search class="mb-4 block" :aria-label="searchLabel">
     <details>
-      <summary class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-slate-600 bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">
+      <summary class="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-slate-600 bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800">
         Search and filters
       </summary>
       <form @submit.prevent="$emit('apply')" class="mt-3 rounded-xl border border-slate-700 bg-slate-900/70 p-4">
@@ -30,30 +30,30 @@ const sport = defineModel('sport', { default: 'all' });
               name="q"
               type="search"
               :aria-describedby="`${idPrefix}-hint`"
-              class="min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 text-sm text-white placeholder:text-slate-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              class="min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 text-sm text-white placeholder:text-slate-400"
               placeholder="Try a team name, sport, or title"
             />
             <p :id="`${idPrefix}-hint`" class="mt-1 text-xs text-slate-400">{{ searchHint }}</p>
           </div>
           <div v-if="sports.length">
             <label :for="`${idPrefix}-sport`" class="mb-1 block text-xs font-semibold text-slate-200">Sport</label>
-            <select :id="`${idPrefix}-sport`" v-model="sport" name="sport" class="min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">
+            <select :id="`${idPrefix}-sport`" v-model="sport" name="sport" class="min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 text-sm text-white">
               <option value="all">All sports</option>
               <option v-for="item in sports" :key="item" :value="item">{{ item }}</option>
             </select>
           </div>
           <div>
             <label :for="`${idPrefix}-from`" class="mb-1 block text-xs font-semibold text-slate-200">From date</label>
-            <input :id="`${idPrefix}-from`" v-model="fromDate" :max="toDate || undefined" name="from" type="date" class="min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300" />
+            <input :id="`${idPrefix}-from`" v-model="fromDate" :max="toDate || undefined" name="from" type="date" class="min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 text-sm text-white" />
           </div>
           <div>
             <label :for="`${idPrefix}-to`" class="mb-1 block text-xs font-semibold text-slate-200">To date</label>
-            <input :id="`${idPrefix}-to`" v-model="toDate" :min="fromDate || undefined" name="to" type="date" class="min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300" />
+            <input :id="`${idPrefix}-to`" v-model="toDate" :min="fromDate || undefined" name="to" type="date" class="min-h-11 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 text-sm text-white" />
           </div>
         </fieldset>
         <div class="mt-3 flex flex-wrap gap-2">
-          <button type="submit" class="min-h-11 rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Apply filters</button>
-          <button type="button" @click="$emit('clear')" class="min-h-11 rounded-lg border border-slate-600 px-4 py-2 text-sm font-bold text-slate-100 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Clear filters</button>
+          <button type="submit" class="min-h-11 rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-800">Apply filters</button>
+          <button type="button" @click="$emit('clear')" class="min-h-11 rounded-lg border border-slate-600 px-4 py-2 text-sm font-bold text-slate-100 hover:bg-slate-800">Clear filters</button>
         </div>
       </form>
     </details>

@@ -350,7 +350,7 @@ dialog.video-dialog {
   outline-offset: 3px;
 }
 
-:where(a, button, input, select, textarea, iframe):focus-visible {
+:where(a, button, input, select, textarea, iframe, summary):focus-visible {
   outline: 3px solid #7eb6d9;
   outline-offset: 3px;
   box-shadow: 0 0 0 2px #001e62;
