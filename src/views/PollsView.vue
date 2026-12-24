@@ -73,7 +73,7 @@
               v-for="(option, index) in poll.options"
               :key="index"
               type="button"
-              class="relative flex min-h-11 w-full items-center overflow-hidden rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-left text-sm font-semibold text-slate-800 transition-all hover:border-sparta-blue hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-70 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-sparta-sky dark:hover:bg-slate-800"
+              class="relative flex min-h-11 w-full items-center rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-left text-sm font-semibold text-slate-800 transition-all hover:border-sparta-blue hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-70 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-sparta-sky dark:hover:bg-slate-800"
               :disabled="submittingPollId === poll.id"
               :aria-label="option.text"
               @click="castVote(poll, index)"
