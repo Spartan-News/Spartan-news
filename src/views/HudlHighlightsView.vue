@@ -6,17 +6,17 @@
         <h1 id="hudl-highlights-heading" class="font-display mt-1 text-4xl font-semibold text-white">Hudl Highlights</h1>
         <p class="mt-2 text-slate-400">Recent highlights from Sparta teams.</p>
       </div>
-      <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sky-400 hover:text-sky-300">View Sparta on Hudl</a>
+      <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-sky-400 hover:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">View Sparta on Hudl</a>
     </header>
 
-    <div v-if="loading" role="status" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div v-if="loading" role="status" aria-busy="true" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <p class="sr-only">Loading Hudl highlights...</p>
       <div v-for="n in 6" :key="n" class="h-52 rounded-xl bg-slate-800/60 animate-pulse border border-slate-700/50"></div>
     </div>
     <div v-else-if="highlights.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <a v-for="(highlight, index) in highlights" :key="highlight.id" :href="highlight.url" target="_blank" rel="noopener noreferrer" class="media-card group overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-800/80">
         <div class="aspect-video bg-slate-950 overflow-hidden">
-          <img v-if="highlight.thumbnail" :src="highlight.thumbnail" :alt="highlight.title" v-bind="cardImageAttrs(index)" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <img v-if="showThumbnail(highlight)" :src="highlight.thumbnail" alt="" v-bind="cardImageAttrs(index)" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" @error="markThumbnailFailed(highlight)" />
           <div v-else class="h-full flex items-center justify-center text-slate-600 text-sm font-bold">SPARTA HIGHLIGHT</div>
         </div>
         <div class="p-4">
@@ -51,8 +51,25 @@ import { cardImageAttrs } from '../services/imagePriority.js'
 const highlights = ref([])
 const loading = ref(true)
 const error = ref(false)
+const failedThumbnails = ref(new Set())
 
 onMounted(loadHighlights)
+
+function highlightKey(highlight) {
+  return highlight?.id ?? highlight?.url ?? highlight?.thumbnail
+}
+
+function showThumbnail(highlight) {
+  return Boolean(highlight.thumbnail) && !failedThumbnails.value.has(highlightKey(highlight))
+}
+
+function markThumbnailFailed(highlight) {
+  const key = highlightKey(highlight)
+  if (key == null) return
+  const next = new Set(failedThumbnails.value)
+  next.add(key)
+  failedThumbnails.value = next
+}
 
 async function loadHighlights() {
   try {
@@ -73,6 +90,7 @@ function retryHighlights() {
   if (loading.value) return
   error.value = false
   loading.value = true
+  failedThumbnails.value = new Set()
   loadHighlights()
 }
 
