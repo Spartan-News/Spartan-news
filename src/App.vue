@@ -22,6 +22,8 @@ const routeAnnouncement = ref('');
 let announceRouteChanges = false;
 const indicatorReady = ref(false);
 const navIndicator = ref({ left: 0, width: 0, visible: false });
+const headerLogoSrc = ref('https://unavatar.io/youtube/spartannewsdaily8847');
+const headerLogoFallbackUsed = ref(false);
 const sectionNames = {
   Home: 'Daily News',
   Highlights: 'Highlights',
@@ -173,6 +175,12 @@ function openCookieSettings() {
   window.dispatchEvent(new Event('spartan-cookie-settings'));
 }
 
+function onHeaderLogoError() {
+  if (headerLogoFallbackUsed.value) return;
+  headerLogoFallbackUsed.value = true;
+  headerLogoSrc.value = '/spartannews.jpg';
+}
+
 onMounted(() => {
   initTheme();
   initNotifications();
@@ -239,12 +247,13 @@ onBeforeUnmount(() => {
         <div class="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-start">
           <router-link to="/" class="flex items-center gap-3 rounded-xl">
             <img
-              src="https://unavatar.io/youtube/spartannewsdaily8847"
+              :src="headerLogoSrc"
               alt=""
               width="44"
               height="44"
               decoding="async"
               class="w-11 h-11 rounded-full border-2 border-sparta-sky object-cover shadow-md"
+              @error="onHeaderLogoError"
             />
             <div>
               <p class="font-display text-[1.35rem] leading-none font-semibold tracking-tight text-white">Spartan News</p>
@@ -259,7 +268,7 @@ onBeforeUnmount(() => {
           <button
             @click="toggleTheme" 
             :aria-label="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-            class="sm:hidden p-2.5 bg-white/10 border border-white/20 text-blue-100 hover:bg-white/15 hover:text-white rounded-full transition"
+            class="sm:hidden inline-flex min-h-11 min-w-11 items-center justify-center p-2.5 bg-white/10 border border-white/20 text-blue-100 hover:bg-white/15 hover:text-white rounded-full transition"
             :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
           >
             <Sun v-if="isDark" class="w-4 h-4 text-amber-300" />
@@ -381,18 +390,18 @@ onBeforeUnmount(() => {
         <p class="holiday-note">Happy Holidays from Spartan News</p>
         <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Sparta Senior High School · Live Streaming & Broadcast Club</p>
         <StatusBadge />
-        <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-4 text-[11px] text-slate-500">
+        <div class="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 sm:gap-x-4 text-[11px] text-slate-500">
           <span>Built for Spartan News Network • Sparta, Michigan</span>
-          <span>•</span>
+          <span aria-hidden="true">•</span>
           <span>Designed & Coded by Peyton Gordon</span>
-          <span>•</span>
-          <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="hover:underline text-blue-600 dark:text-blue-400">Sitemap</a>
-          <span>•</span>
-          <router-link to="/terms" class="hover:underline text-blue-600 dark:text-blue-400">Terms</router-link>
-          <span>•</span>
-          <router-link to="/cookies" class="hover:underline text-blue-600 dark:text-blue-400">Cookie Policy</router-link>
-          <span>•</span>
-          <button type="button" @click="openCookieSettings" class="hover:underline text-blue-600 dark:text-blue-400">Cookie settings</button>
+          <span aria-hidden="true">•</span>
+          <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Sitemap</a>
+          <span aria-hidden="true">•</span>
+          <router-link to="/terms" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Terms</router-link>
+          <span aria-hidden="true">•</span>
+          <router-link to="/cookies" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Cookie Policy</router-link>
+          <span aria-hidden="true">•</span>
+          <button type="button" @click="openCookieSettings" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Cookie settings</button>
         </div>
       </div>
     </footer>

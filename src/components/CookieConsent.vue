@@ -4,8 +4,10 @@ import { readCookieConsent, saveCookieConsent } from '../services/cookieConsent.
 
 const isVisible = ref(false);
 const banner = ref(null);
+let previouslyFocused = null;
 
 function openSettings() {
+  previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   isVisible.value = true;
 }
 
@@ -14,9 +16,19 @@ async function focusBanner() {
   banner.value?.focus({ preventScroll: true });
 }
 
+async function restoreFocus() {
+  const target = previouslyFocused;
+  previouslyFocused = null;
+  await nextTick();
+  if (target instanceof HTMLElement && target.isConnected) {
+    target.focus({ preventScroll: true });
+  }
+}
+
 function choose(analytics) {
   saveCookieConsent(analytics);
   isVisible.value = false;
+  restoreFocus();
 }
 
 watch(isVisible, (visible) => {
@@ -36,7 +48,7 @@ onUnmounted(() => window.removeEventListener('spartan-cookie-settings', openSett
   <section
     v-if="isVisible"
     ref="banner"
-    class="cookie-banner fixed z-[100] mx-auto max-w-3xl rounded-2xl border border-blue-300/40 bg-white p-3 text-slate-900 shadow-2xl outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white sm:p-5"
+    class="cookie-banner fixed z-[100] mx-auto max-w-3xl rounded-2xl border border-blue-300/40 bg-white p-3 text-slate-900 shadow-2xl focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-sky dark:border-slate-700 dark:bg-slate-900 dark:text-white sm:p-5"
     role="dialog"
     aria-modal="false"
     aria-labelledby="cookie-title"
@@ -49,7 +61,7 @@ onUnmounted(() => window.removeEventListener('spartan-cookie-settings', openSett
         <h2 id="cookie-title" class="text-base font-black leading-snug sm:text-lg">Do you accept our yummy cookies?</h2>
         <p id="cookie-description" class="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Analytics is optional and lasts 180 days.
-          <router-link to="/cookies" class="whitespace-nowrap font-bold text-blue-700 underline dark:text-blue-300">Cookie details</router-link>
+          <router-link to="/cookies" class="inline-flex min-h-8 items-center whitespace-nowrap font-bold text-sparta-blue underline dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Cookie details</router-link>
         </p>
       </div>
       <div class="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
