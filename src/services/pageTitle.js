@@ -10,6 +10,7 @@ export const ROUTE_PAGE_TITLES = {
   Highlights: 'Hudl Highlights',
   Terms: 'Terms of Service',
   CookiePolicy: 'Cookie Policy',
+  Polls: 'Student Polls',
   Subscribe: 'Subscribe',
   AdminUsers: 'Admin Access',
   AdminSchedule: 'Admin Schedule',

@@ -13,6 +13,7 @@ const ShortUrlView = () => import('../views/ShortUrlView.vue')
 const HudlHighlightsView = () => import('../views/HudlHighlightsView.vue')
 const TermsView = () => import('../views/TermsView.vue')
 const CookiePolicyView = () => import('../views/CookiePolicyView.vue')
+const PollsView = () => import('../views/PollsView.vue')
 
 const routes = [
   { path: '/', name: 'Home', component: HomeNewsView },
@@ -23,6 +24,7 @@ const routes = [
   { path: '/highlights', name: 'Highlights', component: HudlHighlightsView },
   { path: '/terms', name: 'Terms', component: TermsView },
   { path: '/cookie-policy', alias: '/cookies', name: 'CookiePolicy', component: CookiePolicyView },
+  { path: '/polls', name: 'Polls', component: PollsView },
   { 
     path: '/subscribe', 
     name: 'Subscribe', 
