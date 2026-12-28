@@ -33,9 +33,9 @@
         @apply="applyFilters"
         @clear="clearFilters"
       />
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p role="status" aria-live="polite" class="text-sm text-slate-300">Showing {{ rangeStart }}-{{ rangeEnd }} of {{ filteredVideos.length }} replays (latest feed).</p>
-        <label for="replay-page-size" class="flex items-center gap-2 text-sm font-semibold text-slate-200">
+        <label for="replay-page-size" class="flex items-center justify-between gap-3 text-sm font-semibold text-slate-200 sm:justify-start">
           Videos per page
           <select id="replay-page-size" v-model.number="pageSize" @change="currentPage = 1" class="min-h-11 rounded-lg border border-slate-600 bg-slate-900 px-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">
             <option :value="6">6</option><option :value="12">12</option><option :value="20">20</option>

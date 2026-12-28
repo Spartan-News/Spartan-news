@@ -190,8 +190,10 @@ body {
   border-radius: 999px;
   background: #fff;
   opacity: 0.7;
-  animation: snow-fall 16s linear infinite;
-  animation-delay: calc(var(--i) * -1s);
+}
+
+html.snow-paused .holiday-snow {
+  display: none;
 }
 
 .snowflake:nth-child(3n) {
@@ -264,20 +266,15 @@ body {
   position: relative;
 }
 
-.page-enter-active {
-  animation: page-enter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .page-leave-active {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  animation: page-leave 180ms ease both;
 }
 
 .page-enter-active > * {
-  animation: rise-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: none;
 }
 
 .page-enter-active > *:nth-child(2) { animation-delay: 55ms; }
@@ -303,7 +300,6 @@ dialog.video-dialog {
   background: #0b1220;
   color: #f8fafc;
   box-shadow: 0 28px 80px rgb(0 0 0 / 55%);
-  animation: dialog-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .video-dialog::backdrop {
@@ -344,6 +340,7 @@ dialog.video-dialog {
   font-weight: 700;
 }
 
+.skip-to-content:focus,
 .skip-to-content:focus-visible {
   transform: translateY(0);
   outline: 3px solid #7eb6d9;
@@ -367,27 +364,42 @@ dialog.video-dialog {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@media (prefers-reduced-motion: no-preference) {
+  .snowflake {
+    animation: snow-fall 16s linear infinite;
+    animation-delay: calc(var(--i) * -1s);
   }
 
-  .page-enter-active,
-  .page-leave-active,
-  .page-enter-active > *,
-  .video-dialog,
-  .media-card,
-  .snowflake,
-  #route-content :is(button, .btn) {
-    animation: none !important;
-    transform: none !important;
+  .page-enter-active {
+    animation: page-enter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .page-leave-active {
+    animation: page-leave 180ms ease both;
+  }
+
+  .page-enter-active > * {
+    animation: rise-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  dialog.video-dialog {
+    animation: dialog-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
   .snowflake {
     top: calc(var(--i) * 5vh);
     opacity: 0.45;
+  }
+
+  .animate-spin,
+  .animate-pulse,
+  .animate-ping {
+    animation: none;
   }
 }

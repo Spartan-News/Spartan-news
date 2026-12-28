@@ -5,6 +5,7 @@ import { Radio, Tv, History, Sun, Moon, Trophy, Mail, Play } from 'lucide-vue-ne
 import { useTheme } from './services/theme.js';
 import { initNotifications } from './services/notifications.js';
 import { pageTitle } from './services/pageTitle.js';
+import { readSnowPaused, snowButtonLabel, writeSnowPaused } from './services/snowfall.js';
 import CookieConsent from './components/CookieConsent.vue';
 import StatusBadge from './components/StatusBadge.vue';
 
@@ -24,6 +25,8 @@ const indicatorReady = ref(false);
 const navIndicator = ref({ left: 0, width: 0, visible: false });
 const headerLogoSrc = ref('https://unavatar.io/youtube/spartannewsdaily8847');
 const headerLogoFallbackUsed = ref(false);
+const snowPaused = ref(false);
+const snowLabel = computed(() => snowButtonLabel(snowPaused.value));
 const sectionNames = {
   Home: 'Daily News',
   Highlights: 'Highlights',
@@ -181,8 +184,18 @@ function onHeaderLogoError() {
   headerLogoSrc.value = '/spartannews.jpg';
 }
 
+function applySnowPaused(paused) {
+  snowPaused.value = paused;
+  document.documentElement.classList.toggle('snow-paused', paused);
+}
+
+function toggleSnow() {
+  applySnowPaused(writeSnowPaused(!snowPaused.value));
+}
+
 onMounted(() => {
   initTheme();
+  applySnowPaused(readSnowPaused());
   initNotifications();
   measureNav();
   document.fonts?.ready?.then(() => {
@@ -388,9 +401,19 @@ onBeforeUnmount(() => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-2">
         <p class="font-display text-2xl text-sparta-blue dark:text-white">Spartan News</p>
         <p class="holiday-note">Happy Holidays from Spartan News</p>
+        <p>
+          <button
+            type="button"
+            class="snow-toggle inline-flex min-h-11 items-center px-3 text-sm font-bold text-sparta-blue hover:underline dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky"
+            :aria-label="snowLabel"
+            @click="toggleSnow"
+          >
+            {{ snowLabel }}
+          </button>
+        </p>
         <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Sparta Senior High School · Live Streaming & Broadcast Club</p>
         <StatusBadge />
-        <div class="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 sm:gap-x-4 text-[11px] text-slate-500">
+        <nav aria-label="Site information" class="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 sm:gap-x-4 text-[11px] text-slate-500">
           <span>Built for Spartan News Network • Sparta, Michigan</span>
           <span aria-hidden="true">•</span>
           <span>Designed & Coded by Peyton Gordon</span>
@@ -402,7 +425,7 @@ onBeforeUnmount(() => {
           <router-link to="/cookies" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Cookie Policy</router-link>
           <span aria-hidden="true">•</span>
           <button type="button" @click="openCookieSettings" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Cookie settings</button>
-        </div>
+        </nav>
       </div>
     </footer>
     <CookieConsent v-if="isBrowser" />
@@ -543,8 +566,10 @@ onBeforeUnmount(() => {
   box-shadow: 0 8px 18px rgb(0 20 40 / 18%);
 }
 
-.nav-active-indicator.is-ready {
-  transition: left 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+@media (prefers-reduced-motion: no-preference) {
+  .nav-active-indicator.is-ready {
+    transition: left 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+  }
 }
 
 .nav-active-indicator.is-visible {
