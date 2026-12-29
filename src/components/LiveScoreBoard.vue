@@ -329,7 +329,7 @@ onUnmounted(() => {
       <div 
         ref="tabsContainer"
         @scroll="checkScrollOverflow"
-        class="flex min-w-0 w-full gap-2 overflow-x-auto py-1 scrollbar-none scroll-smooth"
+        class="relative flex min-w-0 w-full gap-2 overflow-x-auto py-1 scrollbar-none scroll-smooth"
         :class="canScrollLeft || canScrollRight ? 'px-12' : 'px-1'"
       >
         <button
@@ -337,7 +337,7 @@ onUnmounted(() => {
           v-for="(game, idx) in filteredGames"
           :key="game.id"
           @click="activeGameIndex = idx"
-          class="min-h-11 px-3.5 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 border flex-shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+          class="relative min-h-11 px-3.5 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 border flex-shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
           :aria-pressed="activeGameIndex === idx"
           :class="activeGameIndex === idx 
             ? 'bg-sparta-blue border-blue-500 text-white shadow-lg' 

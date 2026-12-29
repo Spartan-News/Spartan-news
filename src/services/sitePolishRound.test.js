@@ -13,7 +13,8 @@ test('scoreboard game tabs stay inside the page instead of stretching it sideway
   assert.match(scoreboardView, /min-w-0/);
   assert.match(scoreboard, /w-full min-w-0 max-w-xl/);
   assert.match(scoreboard, /relative flex min-w-0 w-full items-center/);
-  assert.match(scoreboard, /flex min-w-0 w-full gap-2 overflow-x-auto/);
+  assert.match(scoreboard, /relative flex min-w-0 w-full gap-2 overflow-x-auto/);
+  assert.match(scoreboard, /class="relative min-h-11 px-3.5 py-2/);
   assert.match(scoreboard, /width="40"/);
   assert.match(scoreboard, /height="40"/);
 });
