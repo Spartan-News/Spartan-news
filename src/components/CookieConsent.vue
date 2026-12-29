@@ -16,19 +16,23 @@ async function focusBanner() {
   banner.value?.focus({ preventScroll: true });
 }
 
-async function restoreFocus() {
+async function restoreFocus(fromKeyboard = false) {
   const target = previouslyFocused;
   previouslyFocused = null;
   await nextTick();
   if (target instanceof HTMLElement && target.isConnected) {
     target.focus({ preventScroll: true });
+    return;
+  }
+  if (fromKeyboard) {
+    document.querySelector('.skip-to-content')?.focus({ preventScroll: true });
   }
 }
 
-function choose(analytics) {
+function choose(analytics, event) {
   saveCookieConsent(analytics);
   isVisible.value = false;
-  restoreFocus();
+  restoreFocus(event?.detail === 0);
 }
 
 watch(isVisible, (visible) => {
@@ -65,10 +69,10 @@ onUnmounted(() => window.removeEventListener('spartan-cookie-settings', openSett
         </p>
       </div>
       <div class="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
-        <button type="button" @click="choose(false)" class="min-h-11 rounded-lg border border-slate-300 px-2 py-2 text-sm font-bold leading-tight hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800">
+        <button type="button" @click="choose(false, $event)" class="min-h-11 rounded-lg border border-slate-300 px-2 py-2 text-sm font-bold leading-tight hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800">
           No thanks, plain biscuit
         </button>
-        <button type="button" @click="choose(true)" class="min-h-11 rounded-lg bg-sparta-blue px-2 py-2 text-sm font-bold leading-tight text-white hover:bg-blue-800">
+        <button type="button" @click="choose(true, $event)" class="min-h-11 rounded-lg bg-sparta-blue px-2 py-2 text-sm font-bold leading-tight text-white hover:bg-blue-800">
           Yes, yummy cookies!
         </button>
       </div>
