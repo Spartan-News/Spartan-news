@@ -8,6 +8,8 @@ const live = readFileSync(new URL('../views/ActiveLiveView.vue', import.meta.url
 const polls = readFileSync(new URL('../views/PollsView.vue', import.meta.url), 'utf8');
 const sitemap = readFileSync(new URL('../../public/sitemap.xml', import.meta.url), 'utf8');
 const embed = readFileSync(new URL('../components/YouTubeEmbed.vue', import.meta.url), 'utf8');
+const appSource = readFileSync(new URL('../App.vue', import.meta.url), 'utf8');
+const styleSource = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
 
 test('scoreboard game tabs stay inside the page instead of stretching it sideways', () => {
   assert.match(scoreboardView, /min-w-0/);
@@ -41,4 +43,11 @@ test('YouTube players keep a reserved 16:9 frame', () => {
   assert.match(embed, /width="640"/);
   assert.match(embed, /height="360"/);
   assert.match(embed, /aspect-ratio: 16 \/ 9/);
+});
+
+test('the site header and footer stay free of holiday decorations', () => {
+  assert.match(appSource, /Sparta Senior High School/);
+  assert.match(appSource, /Sparta Senior High School · Live Streaming & Broadcast Club/);
+  assert.doesNotMatch(appSource, /Happy Holidays|holiday-snow|holiday-frost|holiday-note|snowflake/);
+  assert.doesNotMatch(styleSource, /holiday-|snowflake|snow-fall/);
 });

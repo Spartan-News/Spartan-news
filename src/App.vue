@@ -234,15 +234,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="site-shell text-slate-900 dark:text-slate-100">
-    <div class="holiday-snow" aria-hidden="true">
-      <span v-for="flake in 16" :key="flake" class="snowflake" :style="{ '--i': flake }"></span>
-    </div>
     <a href="#route-content" class="skip-to-content">Skip to main content</a>
     <p class="sr-only" aria-live="polite" aria-atomic="true">{{ routeAnnouncement }}</p>
     <header class="site-header sticky top-0 z-50 text-white">
-      <div class="holiday-frost" aria-hidden="true">
-        <span v-for="dot in 12" :key="dot"></span>
-      </div>
       <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
         <div class="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-start">
           <router-link to="/" class="flex items-center gap-3 rounded-xl">
@@ -259,7 +253,6 @@ onBeforeUnmount(() => {
               <p class="font-display text-[1.35rem] leading-none font-semibold tracking-tight text-white">Spartan News</p>
               <p class="mt-1 text-[11px] text-blue-100/85 font-semibold tracking-[0.16em] uppercase">
                 Sparta Senior High School
-                <span class="text-sparta-sky"> · Happy Holidays</span>
               </p>
             </div>
           </router-link>
@@ -387,7 +380,6 @@ onBeforeUnmount(() => {
     <footer class="site-footer mt-16 py-10 text-slate-600 dark:text-slate-400">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-2">
         <p class="font-display text-2xl text-sparta-blue dark:text-white">Spartan News</p>
-        <p class="holiday-note">Happy Holidays from Spartan News</p>
         <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Sparta Senior High School · Live Streaming & Broadcast Club</p>
         <StatusBadge />
         <div class="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 sm:gap-x-4 text-[11px] text-slate-500">
