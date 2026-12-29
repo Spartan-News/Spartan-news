@@ -232,11 +232,11 @@ onUnmounted(() => {
 
 <template>
   <div class="space-y-8">
-    <div class="flex items-center justify-between">
-      <div>
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="min-w-0 flex-1">
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Spartan News Network</p>
         <h1 class="mt-1 text-3xl font-display font-semibold text-white tracking-tight flex items-center gap-2">
-          <Radio class="w-6 h-6 text-red-500" :class="{ 'animate-pulse': broadcastStatus === 'live' }" /> Current Live Broadcast
+          <Radio class="w-6 h-6 shrink-0 text-red-500" :class="{ 'animate-pulse': broadcastStatus === 'live' }" /> Current Live Broadcast
         </h1>
         <p class="text-sm text-slate-400 mt-1">Official live streaming feed from Sparta Senior High School</p>
       </div>
@@ -318,8 +318,8 @@ onUnmounted(() => {
             show-external-link
           />
 
-          <div v-else class="player-frame flex aspect-video w-full flex-col items-center justify-center text-center p-6">
-            <Tv class="w-16 h-16 text-slate-700 mb-3" />
+          <div v-else class="player-frame flex min-h-[18rem] w-full flex-col items-center justify-center p-6 text-center sm:aspect-video sm:min-h-0">
+            <Tv class="mb-3 h-12 w-12 text-slate-700 sm:h-16 sm:w-16" />
             <template v-if="broadcastStatus === 'offline'">
               <h2 class="text-lg font-bold text-slate-300">No Stream Active Right Now</h2>
               <p class="text-sm text-slate-500 max-w-md mt-1">
@@ -364,11 +364,11 @@ onUnmounted(() => {
               <Calendar class="w-4 h-4 text-sparta-sky" /> Upcoming Spartan News Events
             </h3>
 
-            <a href="https://calendar.google.com/calendar/u/0?cid=ZmNlMDNmMmFmNThlNmQzMDNiNjEwZGEzZGY2ZTM5MjQ1ZDBlN2U4YTRiYmJlMGNlNTY1NWQ0OGNmZDgwNzU4NEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-[11px] font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Open full Google Calendar</a>
+            <a href="https://calendar.google.com/calendar/u/0?cid=ZmNlMDNmMmFmNThlNmQzMDNiNjEwZGEzZGY2ZTM5MjQ1ZDBlN2U4YTRiYmJlMGNlNTY1NWQ0OGNmZDgwNzU4NEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Open full Google Calendar</a>
 
             <ul
               v-if="upcomingStreams.length > 0"
-              class="text-xs space-y-2 text-slate-400"
+              class="space-y-2 text-sm text-slate-400"
               :class="showAllUpcoming ? 'max-h-56 overflow-y-auto pr-1' : ''"
             >
               <li 
@@ -377,21 +377,21 @@ onUnmounted(() => {
                 class="flex flex-col border-b border-slate-800/60 pb-1.5 gap-0.5"
               >
                 <span class="text-slate-200 font-semibold line-clamp-1">{{ stream.title }}</span>
-                <span class="text-sparta-sky font-mono text-[11px]">{{ stream.scheduledTime }}</span>
+                <span class="font-mono text-xs text-sparta-sky">{{ stream.scheduledTime }}</span>
               </li>
             </ul>
 
             <button
               v-if="upcomingStreams.length > 4"
               type="button"
-              class="inline-flex min-h-11 items-center text-[11px] font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              class="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
               @click="showAllUpcoming = !showAllUpcoming"
             >
               {{ showAllUpcoming ? 'Show fewer events' : `Show all ${upcomingStreams.length} events` }}
             </button>
 
             <div v-if="upcomingStreams.length === 0 && scheduleFailed" class="space-y-2 py-1">
-              <p class="text-xs text-slate-600 dark:text-slate-400 font-medium">
+              <p class="text-sm text-slate-600 dark:text-slate-400 font-medium">
                 Upcoming events are temporarily unavailable.
               </p>
               <button
@@ -404,7 +404,7 @@ onUnmounted(() => {
                 Try again
               </button>
             </div>
-            <div v-else-if="upcomingStreams.length === 0 && scheduleReady" class="text-xs text-slate-500 py-1 font-medium">
+            <div v-else-if="upcomingStreams.length === 0 && scheduleReady" class="py-1 text-sm font-medium text-slate-500">
               No upcoming events are scheduled on the Google Calendar.
             </div>
           </div>

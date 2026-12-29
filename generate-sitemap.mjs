@@ -1,7 +1,7 @@
 import { writeFileSync, existsSync, mkdirSync } from 'fs';
 
 const domain = 'https://shsnews.live';
-const routes = ['', '/highlights', '/scoreboard', '/live', '/pastlives'];
+const routes = ['', '/highlights', '/scoreboard', '/live', '/pastlives', '/subscribe', '/polls', '/terms', '/cookie-policy'];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
