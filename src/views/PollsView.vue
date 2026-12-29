@@ -1,10 +1,11 @@
 <template>
-  <div class="polls-container max-w-4xl mx-auto px-4 py-6">
+  <div class="polls-container mx-auto min-h-[22rem] max-w-4xl">
     <header class="mb-8">
-      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Sparta Senior High School</p>
+      <h1 class="font-display mt-1 text-4xl font-semibold tracking-tight text-white">
         Student Polls
       </h1>
-      <p class="text-slate-600 dark:text-slate-400 mt-1">
+      <p class="mt-2 text-slate-400">
         Voice your opinion on upcoming Spartan events, themes, and school activities.
       </p>
     </header>
@@ -73,7 +74,7 @@
               v-for="(option, index) in poll.options"
               :key="index"
               type="button"
-              class="relative flex min-h-11 w-full items-center rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-left text-sm font-semibold text-slate-800 transition-all hover:border-sparta-blue hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-70 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-sparta-sky dark:hover:bg-slate-800"
+              class="relative flex min-h-11 w-full items-center rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-left text-sm font-semibold text-slate-800 transition-all hover:border-sparta-blue hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-sparta-sky dark:hover:bg-slate-800 dark:focus-visible:outline-sparta-sky"
               :disabled="submittingPollId === poll.id"
               :aria-label="option.text"
               @click="castVote(poll, index)"
@@ -128,7 +129,7 @@
 
     <div
       v-else-if="!errorMessage"
-      class="text-center py-12 bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-800"
+      class="rounded-2xl border border-slate-200 bg-white py-12 text-center dark:border-slate-800 dark:bg-slate-900/50"
     >
       <p class="text-slate-500 dark:text-slate-400">No active student polls at this time.</p>
     </div>

@@ -227,7 +227,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="space-y-4 max-w-xl mx-auto my-6">
+  <div class="mx-auto my-6 w-full min-w-0 max-w-xl space-y-4">
     <MediaSearchFilters
       id-prefix="scoreboard"
       search-label="Search teams and games"
@@ -312,7 +312,7 @@ onUnmounted(() => {
     <p v-if="alertsMsg" class="text-xs text-amber-400 font-semibold text-center">{{ alertsMsg }}</p>
 
     <!-- Multi-Game Tab Selector with Arrow Indicators -->
-    <div v-if="filteredGames.length > 1" class="relative flex items-center group">
+    <div v-if="filteredGames.length > 1" class="relative flex min-w-0 w-full items-center group">
       <!-- Left Arrow Button -->
       <button 
         type="button"
@@ -329,7 +329,7 @@ onUnmounted(() => {
       <div 
         ref="tabsContainer"
         @scroll="checkScrollOverflow"
-        class="flex gap-2 overflow-x-auto py-1 scrollbar-none w-full scroll-smooth"
+        class="flex min-w-0 w-full gap-2 overflow-x-auto py-1 scrollbar-none scroll-smooth"
         :class="canScrollLeft || canScrollRight ? 'px-12' : 'px-1'"
       >
         <button
@@ -363,7 +363,7 @@ onUnmounted(() => {
     </div>
 
     <!-- Active Game Card -->
-    <div v-if="currentGame" class="bg-slate-900 border border-blue-600/30 rounded-xl p-5 text-white shadow-xl">
+    <div v-if="currentGame" class="min-w-0 overflow-hidden rounded-xl border border-blue-600/30 bg-slate-900 p-5 text-white shadow-xl">
       <!-- Game Header -->
       <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
         <div class="flex items-center gap-2">
@@ -394,18 +394,18 @@ onUnmounted(() => {
         <!-- Home Team -->
         <div class="space-y-1">
           <div class="w-12 h-12 mx-auto rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center overflow-hidden">
-            <img v-if="currentGame.homeTeam.logo" :src="currentGame.homeTeam.logo" :alt="currentGame.homeTeam.name" class="w-10 h-10 object-contain" />
+            <img v-if="currentGame.homeTeam.logo" :src="currentGame.homeTeam.logo" :alt="currentGame.homeTeam.name" width="40" height="40" loading="lazy" decoding="async" class="w-10 h-10 object-contain" />
             <span v-else class="font-black text-blue-400 text-lg">S</span>
           </div>
-          <p class="text-xs text-slate-300 font-bold uppercase truncate">{{ currentGame.homeTeam.name }}</p>
+          <p class="break-words text-xs text-slate-300 font-bold uppercase">{{ currentGame.homeTeam.name }}</p>
           <p class="text-4xl font-extrabold text-blue-400">{{ currentGame.isFuture ? '-' : currentGame.homeTeam.score }}</p>
         </div>
 
         <!-- Clock / Start Time -->
         <div class="space-y-2">
-          <span class="text-xs font-mono bg-slate-800 py-1.5 px-3 rounded-md text-slate-200 inline-block border border-slate-700 shadow-inner">
-            <Clock v-if="currentGame.isFuture" class="w-3 h-3 inline mr-1 text-blue-400" />
-            {{ currentGame.gameClock }}
+          <span class="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-center text-xs font-mono text-slate-200 shadow-inner">
+            <Clock v-if="currentGame.isFuture" class="h-3 w-3 shrink-0 text-blue-400" />
+            <span>{{ currentGame.gameClock }}</span>
           </span>
           <p v-if="currentGame.period" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             {{ currentGame.period }}
@@ -415,10 +415,10 @@ onUnmounted(() => {
         <!-- Away Team -->
         <div class="space-y-1">
           <div class="w-12 h-12 mx-auto rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center overflow-hidden">
-            <img v-if="currentGame.awayTeam.logo" :src="currentGame.awayTeam.logo" :alt="currentGame.awayTeam.name" class="w-10 h-10 object-contain" />
+            <img v-if="currentGame.awayTeam.logo" :src="currentGame.awayTeam.logo" :alt="currentGame.awayTeam.name" width="40" height="40" loading="lazy" decoding="async" class="w-10 h-10 object-contain" />
             <span v-else class="font-black text-slate-400 text-lg">V</span>
           </div>
-          <p class="text-xs text-slate-300 font-bold uppercase truncate">{{ currentGame.awayTeam.name }}</p>
+          <p class="break-words text-xs text-slate-300 font-bold uppercase">{{ currentGame.awayTeam.name }}</p>
           <p class="text-4xl font-extrabold text-slate-200">{{ currentGame.isFuture ? '-' : currentGame.awayTeam.score }}</p>
         </div>
       </div>

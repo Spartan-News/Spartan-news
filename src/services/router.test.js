@@ -64,6 +64,7 @@ test('named routes still map to the existing page titles', () => {
     assert.equal(pageTitle(route.name), `${ROUTE_PAGE_TITLES[route.name]} | Spartan News`);
   }
   assert.match(routerSource, /alias: '\/cookies'/);
+  assert.match(routerSource, /applyPageMeta\(to\)/);
 });
 
 test('initial HTML warms YouTube thumbnails and the feed worker', () => {

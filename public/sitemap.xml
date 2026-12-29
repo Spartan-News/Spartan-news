@@ -48,6 +48,14 @@
     <priority>0.6</priority>
   </url>
 
+  <!-- Student Polls -->
+  <url>
+    <loc>https://shsnews.live/polls</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
   <!-- Legal pages -->
   <url>
     <loc>https://shsnews.live/terms</loc>

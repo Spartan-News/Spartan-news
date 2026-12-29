@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeNewsView from '../views/HomeNewsView.vue'
-import { applyPageTitle } from '../services/pageTitle.js'
+import { applyPageMeta } from '../services/pageTitle.js'
 
 const ActiveLiveView = () => import('../views/ActiveLiveView.vue')
 const PastLivesView = () => import('../views/PastLivesView.vue')
@@ -66,7 +66,7 @@ function motion() {
 }
 
 router.afterEach((to) => {
-  applyPageTitle(to.name)
+  applyPageMeta(to)
 })
 
 export default router

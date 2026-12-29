@@ -10,8 +10,10 @@
       <div class="p-4 sm:p-8">
         <iframe 
           src="https://a0106a30.sibforms.com/serve/MUIFAKfA1E9tfVF4U6uJYzMYel0bD-xOc62rRqfx7T8M50KNj_kevL1vz3P7-JO-ppcECUafCXIGyFwLJ8rQvbuYcmmDJUATn3lMFOwFa5dNneNEHzGk85CS9TlFG3-NSAG6JMeoWGPptZ0uLfbAWGBh1k2MqzuD3wYNZJdJ5FJpy7DfQVwQI1WHSvW-0EQT4jNfS5-ppZ0F4WTYmQ=="
-          class="w-full h-[550px] border-0 rounded-2xl bg-white"
+          class="h-[550px] w-full rounded-2xl border-0 bg-white"
           title="Spartan News Daily Email Subscription Form"
+          width="640"
+          height="550"
           loading="lazy"
         ></iframe>
 
