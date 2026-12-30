@@ -174,6 +174,22 @@ function onPosterError() {
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.yt-poster:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.yt-poster:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 3;
+  border: 3px solid #7eb6d9;
+  border-radius: 0.65rem;
+  box-shadow: 0 0 0 3px #001e62;
+  pointer-events: none;
+}
+
 .yt-poster:hover .yt-poster__image,
 .yt-poster:focus-visible .yt-poster__image {
   transform: scale(1.05);

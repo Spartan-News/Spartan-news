@@ -6,7 +6,7 @@
         <h1 id="hudl-highlights-heading" class="font-display mt-1 text-4xl font-semibold text-white">Hudl Highlights</h1>
         <p class="mt-2 text-slate-400">Recent highlights from Sparta teams.</p>
       </div>
-      <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-sky-400 hover:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">View Sparta on Hudl</a>
+      <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-sky-400 hover:text-sky-300">View Sparta on Hudl</a>
     </header>
 
     <div v-if="loading" role="status" aria-busy="true" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -28,10 +28,10 @@
     <div v-else-if="error" role="status" class="rounded-xl border border-slate-800 bg-slate-900/50 p-5 text-sm text-slate-400">
       <p>Hudl highlights are temporarily unavailable. Visit Sparta on Hudl to see the latest videos.</p>
       <div class="mt-3 flex flex-wrap items-center gap-3">
-        <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-sky-400 hover:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Sparta on Hudl</a>
+        <a href="https://fan.hudl.com/usa/mi/sparta/organization/6979/sparta-high-school" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-sky-400 hover:text-sky-300">Sparta on Hudl</a>
         <button
           type="button"
-          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60"
           :disabled="loading"
           @click="retryHighlights"
         >
