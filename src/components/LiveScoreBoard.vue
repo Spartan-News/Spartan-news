@@ -299,7 +299,7 @@ onUnmounted(() => {
         aria-labelledby="score-alerts-label"
         aria-describedby="score-alerts-description"
         :aria-checked="alertsOn"
-        class="inline-flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded-full disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+        class="inline-flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded-full disabled:opacity-60"
       >
         <span
           class="relative block h-6 w-11 rounded-full transition"
@@ -319,7 +319,7 @@ onUnmounted(() => {
         v-if="canScrollLeft"
         @click="scrollTabs('left')"
         aria-label="Scroll game list left"
-        class="absolute left-0 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-lg hover:bg-sparta-blue hover:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-sparta-blue transition -ml-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+        class="absolute left-0 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-lg hover:bg-sparta-blue hover:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-sparta-blue transition -ml-2"
         title="Scroll Left"
       >
         <ChevronLeft class="w-4 h-4" />
@@ -337,7 +337,7 @@ onUnmounted(() => {
           v-for="(game, idx) in filteredGames"
           :key="game.id"
           @click="activeGameIndex = idx"
-          class="relative min-h-11 px-3.5 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 border flex-shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+          class="relative min-h-11 px-3.5 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-2 border flex-shrink-0"
           :aria-pressed="activeGameIndex === idx"
           :class="activeGameIndex === idx 
             ? 'bg-sparta-blue border-blue-500 text-white shadow-lg' 
@@ -355,7 +355,7 @@ onUnmounted(() => {
         v-if="canScrollRight"
         @click="scrollTabs('right')"
         aria-label="Scroll game list right"
-        class="absolute right-0 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-lg hover:bg-sparta-blue hover:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-sparta-blue transition -mr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+        class="absolute right-0 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-lg hover:bg-sparta-blue hover:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-sparta-blue transition -mr-2"
         title="Scroll Right"
       >
         <ChevronRight class="w-4 h-4" />
@@ -454,7 +454,7 @@ onUnmounted(() => {
         </button>
         <p v-if="pinError" class="text-xs text-red-400 font-semibold text-center mt-2">{{ pinError }}</p>
       </template>
-      <p v-else class="text-[11px] text-center text-slate-500">
+      <p v-else class="text-[11px] text-center text-slate-400">
         Get live scores on your lock screen in the Spartan News app.
       </p>
     </div>
@@ -463,7 +463,7 @@ onUnmounted(() => {
     <div v-else class="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-400">
       <Trophy class="w-8 h-8 text-slate-600 mx-auto mb-2" />
       <p class="text-sm font-bold">No Games Found</p>
-      <p class="text-xs text-slate-500 mt-1">There are no high school games matching the selected filter right now.</p>
+      <p class="text-xs text-slate-400 mt-1">There are no high school games matching the selected filter right now.</p>
     </div>
   </div>
 </template>

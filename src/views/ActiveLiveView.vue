@@ -236,20 +236,20 @@ onUnmounted(() => {
       <div class="min-w-0 flex-1">
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-sparta-sky">Spartan News Network</p>
         <h1 class="mt-1 text-3xl font-display font-semibold text-white tracking-tight flex items-center gap-2">
-          <Radio class="w-6 h-6 shrink-0 text-red-500" :class="{ 'animate-pulse': broadcastStatus === 'live' }" /> Current Live Broadcast
+          <Radio class="w-6 h-6 shrink-0 text-red-500" :class="{ 'animate-pulse': broadcastStatus === 'live' }" aria-hidden="true" /> Current Live Broadcast
         </h1>
         <p class="text-sm text-slate-400 mt-1">Official live streaming feed from Sparta Senior High School</p>
       </div>
       <button
         type="button"
         @click="refreshLiveStatus({ manual: true })"
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-800 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-800 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         title="Refresh Live Data"
         aria-label="Refresh live broadcast status"
         :disabled="liveLoading"
         :aria-busy="liveLoading ? 'true' : 'false'"
       >
-        <RefreshCw class="w-4 h-4 text-slate-700 dark:text-slate-300" :class="{ 'animate-spin': liveLoading }" />
+        <RefreshCw class="w-4 h-4 text-slate-700 dark:text-slate-300" :class="{ 'animate-spin': liveLoading }" aria-hidden="true" />
       </button>
     </div>
 
@@ -322,19 +322,19 @@ onUnmounted(() => {
             <Tv class="mb-3 h-12 w-12 text-slate-700 sm:h-16 sm:w-16" />
             <template v-if="broadcastStatus === 'offline'">
               <h2 class="text-lg font-bold text-slate-300">No Stream Active Right Now</h2>
-              <p class="text-sm text-slate-500 max-w-md mt-1">
+              <p class="text-sm text-slate-300 max-w-md mt-1">
                 There are no live broadcasts running at this moment. Check out past broadcasts on the Past Live Streams page.
               </p>
             </template>
             <template v-else-if="broadcastStatus === 'unknown'">
               <h2 class="text-lg font-bold text-slate-300">Broadcast Status Unknown</h2>
-              <p class="text-sm text-slate-500 max-w-md mt-1">
+              <p class="text-sm text-slate-300 max-w-md mt-1">
                 The live status could not be confirmed. This does not mean the channel is offline.
               </p>
             </template>
             <template v-else>
               <h2 class="text-lg font-bold text-slate-300">Checking Broadcast Status</h2>
-              <p class="text-sm text-slate-500 max-w-md mt-1">
+              <p class="text-sm text-slate-300 max-w-md mt-1">
                 Looking up the current Spartan News stream.
               </p>
             </template>
@@ -364,7 +364,7 @@ onUnmounted(() => {
               <Calendar class="w-4 h-4 text-sparta-sky" /> Upcoming Spartan News Events
             </h3>
 
-            <a href="https://calendar.google.com/calendar/u/0?cid=ZmNlMDNmMmFmNThlNmQzMDNiNjEwZGEzZGY2ZTM5MjQ1ZDBlN2U4YTRiYmJlMGNlNTY1NWQ0OGNmZDgwNzU4NEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Open full Google Calendar</a>
+            <a href="https://calendar.google.com/calendar/u/0?cid=ZmNlMDNmMmFmNThlNmQzMDNiNjEwZGEzZGY2ZTM5MjQ1ZDBlN2U4YTRiYmJlMGNlNTY1NWQ0OGNmZDgwNzU4NEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">Open full Google Calendar</a>
 
             <ul
               v-if="upcomingStreams.length > 0"
@@ -384,7 +384,7 @@ onUnmounted(() => {
             <button
               v-if="upcomingStreams.length > 4"
               type="button"
-              class="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              class="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
               @click="showAllUpcoming = !showAllUpcoming"
             >
               {{ showAllUpcoming ? 'Show fewer events' : `Show all ${upcomingStreams.length} events` }}
@@ -396,7 +396,7 @@ onUnmounted(() => {
               </p>
               <button
                 type="button"
-                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60"
                 :disabled="scheduleLoading"
                 :aria-busy="scheduleLoading ? 'true' : 'false'"
                 @click="refreshSchedule"
@@ -404,7 +404,7 @@ onUnmounted(() => {
                 Try again
               </button>
             </div>
-            <div v-else-if="upcomingStreams.length === 0 && scheduleReady" class="py-1 text-sm font-medium text-slate-500">
+            <div v-else-if="upcomingStreams.length === 0 && scheduleReady" class="py-1 text-sm font-medium text-slate-400">
               No upcoming events are scheduled on the Google Calendar.
             </div>
           </div>

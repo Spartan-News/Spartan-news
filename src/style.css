@@ -183,6 +183,10 @@ body {
   color: #e2e8f0 !important;
 }
 
+.dark #route-content .player-frame p {
+  color: #cbd5e1;
+}
+
 #route-content {
   position: relative;
 }
@@ -269,14 +273,31 @@ dialog.video-dialog {
 
 .skip-to-content:focus-visible {
   transform: translateY(0);
-  outline: 3px solid #7eb6d9;
+  outline: 3px solid #003366;
   outline-offset: 3px;
+  box-shadow: 0 0 0 2px #ffffff;
 }
 
 :where(a, button, input, select, textarea, iframe, summary):focus-visible {
-  outline: 3px solid #7eb6d9;
+  outline: 3px solid #003366;
   outline-offset: 3px;
-  box-shadow: 0 0 0 2px #001e62;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.dark :where(a, button, input, select, textarea, iframe, summary):focus-visible {
+  outline-color: #7eb6d9;
+  box-shadow: 0 0 0 2px #020617;
+}
+
+.site-header :where(a, button, input, select, textarea, iframe, summary):focus-visible,
+.dark .site-header :where(a, button, input, select, textarea, iframe, summary):focus-visible {
+  outline-color: #ffffff;
+  box-shadow: 0 0 0 2px #001f3f;
+}
+
+dialog.video-dialog :where(a, button, input, select, textarea, iframe, summary):focus-visible {
+  outline-color: #7eb6d9;
+  box-shadow: 0 0 0 2px #0b1220;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

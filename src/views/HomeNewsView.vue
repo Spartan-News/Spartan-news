@@ -16,7 +16,7 @@
       <p class="font-medium">{{ errorMessage }}</p>
       <button
         type="button"
-        class="mt-3 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+        class="mt-3 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60"
         :disabled="isLoading"
         @click="retryVideos"
       >
@@ -43,7 +43,7 @@
         <p role="status" aria-live="polite" class="text-sm text-slate-300">Showing {{ rangeStart }}-{{ rangeEnd }} of {{ filteredVideos.length }} news videos (latest feed).</p>
         <label for="news-page-size" class="flex items-center gap-2 text-sm font-semibold text-slate-200">
           Videos per page
-          <select id="news-page-size" v-model.number="pageSize" @change="currentPage = 1" class="min-h-11 rounded-lg border border-slate-600 bg-slate-900 px-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">
+          <select id="news-page-size" v-model.number="pageSize" @change="currentPage = 1" class="min-h-11 rounded-lg border border-slate-600 bg-slate-900 px-3 text-sm text-white">
             <option :value="6">6</option><option :value="12">12</option><option :value="20">20</option>
           </select>
         </label>
@@ -55,7 +55,7 @@
               <img :src="video.thumbnail" alt="" v-bind="cardImageAttrs(index)" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
               <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></span>
               <span class="pointer-events-none absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[#003366] shadow-lg">
-                <Play class="h-5 w-5 fill-current" />
+                <Play class="h-5 w-5 fill-current" aria-hidden="true" />
               </span>
             </button>
             <time v-if="video.publishedAtRaw" :datetime="video.publishedAtRaw" class="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/75 px-2.5 py-1 text-xs text-on-brand">{{ video.publishedAt }}</time>
@@ -63,7 +63,7 @@
           <div class="p-5">
             <h2 class="line-clamp-2 text-base font-semibold text-white">{{ video.title }}</h2>
             <p v-if="blurb(video)" class="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300">{{ blurb(video) }}</p>
-            <button type="button" @click="playVideo(video)" :aria-label="`Watch video: ${video.title}`" class="mt-4 min-h-11 rounded-full bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">Watch video</button>
+            <button type="button" @click="playVideo(video)" :aria-label="`Watch video: ${video.title}`" class="mt-4 min-h-11 rounded-full bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d]">Watch video</button>
           </div>
         </article>
       </div>

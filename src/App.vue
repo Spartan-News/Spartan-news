@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
     <header class="site-header sticky top-0 z-50 text-white">
       <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
         <div class="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-start">
-          <router-link to="/" class="flex items-center gap-3 rounded-xl">
+          <router-link to="/" class="flex items-center gap-3 rounded-xl" aria-label="Spartan News home">
             <img
               :src="headerLogoSrc"
               alt=""
@@ -264,8 +264,8 @@ onBeforeUnmount(() => {
             class="sm:hidden inline-flex min-h-11 min-w-11 items-center justify-center p-2.5 bg-white/10 border border-white/20 text-blue-100 hover:bg-white/15 hover:text-white rounded-full transition"
             :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
           >
-            <Sun v-if="isDark" class="w-4 h-4 text-amber-300" />
-            <Moon v-else class="w-4 h-4 text-white" />
+            <Sun v-if="isDark" class="w-4 h-4 text-amber-300" aria-hidden="true" />
+            <Moon v-else class="w-4 h-4 text-white" aria-hidden="true" />
           </button>
         </div>
 
@@ -306,7 +306,7 @@ onBeforeUnmount(() => {
               active-class="is-active"
               exact-active-class="is-active"
             >
-              <Tv class="w-3.5 h-3.5" /> Daily News
+              <Tv class="w-3.5 h-3.5" aria-hidden="true" /> Daily News
             </router-link>
 
             <router-link
@@ -314,7 +314,7 @@ onBeforeUnmount(() => {
               class="nav-item"
               active-class="is-active"
             >
-              <Play class="w-3.5 h-3.5 text-sparta-sky" /> Highlights
+              <Play class="w-3.5 h-3.5 text-sparta-sky" aria-hidden="true" /> Highlights
             </router-link>
 
             <router-link
@@ -322,7 +322,7 @@ onBeforeUnmount(() => {
               class="nav-item"
               active-class="is-active"
             >
-              <Trophy class="w-3.5 h-3.5 text-sparta-sky" /> Scores
+              <Trophy class="w-3.5 h-3.5 text-sparta-sky" aria-hidden="true" /> Scores
             </router-link>
 
             <router-link 
@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
               class="nav-item"
               active-class="is-active"
             >
-              <Radio class="w-3.5 h-3.5 text-red-600" /> Active Stream
+              <Radio class="w-3.5 h-3.5 text-red-600" aria-hidden="true" /> Active Stream
             </router-link>
 
             <router-link 
@@ -338,7 +338,7 @@ onBeforeUnmount(() => {
               class="nav-item"
               active-class="is-active"
             >
-              <History class="w-3.5 h-3.5" /> Past Streams
+              <History class="w-3.5 h-3.5" aria-hidden="true" /> Past Streams
             </router-link>
 
             <!-- Subscribe Link: Rendered ONLY in web browser builds -->
@@ -348,7 +348,7 @@ onBeforeUnmount(() => {
               class="nav-item"
               active-class="is-active"
             >
-              <Mail class="w-3.5 h-3.5 text-emerald-400" /> Subscribe
+              <Mail class="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" /> Subscribe
             </router-link>
 
             </div>
@@ -359,11 +359,11 @@ onBeforeUnmount(() => {
             ref="desktopTheme"
             @click="toggleTheme" 
             :aria-label="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-            class="hidden sm:block p-2.5 bg-white/10 border border-white/20 text-blue-100 hover:bg-white/15 hover:text-white rounded-full transition shrink-0"
+            class="hidden sm:inline-flex min-h-11 min-w-11 items-center justify-center p-2.5 bg-white/10 border border-white/20 text-blue-100 hover:bg-white/15 hover:text-white rounded-full transition shrink-0"
             :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
           >
-            <Sun v-if="isDark" class="w-4 h-4 text-amber-300" />
-            <Moon v-else class="w-4 h-4 text-white" />
+            <Sun v-if="isDark" class="w-4 h-4 text-amber-300" aria-hidden="true" />
+            <Moon v-else class="w-4 h-4 text-white" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -382,19 +382,19 @@ onBeforeUnmount(() => {
         <p class="font-display text-2xl text-sparta-blue dark:text-white">Spartan News</p>
         <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Sparta Senior High School · Live Streaming & Broadcast Club</p>
         <StatusBadge />
-        <div class="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 sm:gap-x-4 text-[11px] text-slate-500">
+        <nav aria-label="Site information" class="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 sm:gap-x-4 text-[11px] text-slate-600 dark:text-slate-400">
           <span>Built for Spartan News Network • Sparta, Michigan</span>
           <span aria-hidden="true">•</span>
           <span>Designed & Coded by Peyton Gordon</span>
           <span aria-hidden="true">•</span>
-          <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Sitemap</a>
+          <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky">Sitemap</a>
           <span aria-hidden="true">•</span>
-          <router-link to="/terms" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Terms</router-link>
+          <router-link to="/terms" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky">Terms</router-link>
           <span aria-hidden="true">•</span>
-          <router-link to="/cookies" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Cookie Policy</router-link>
+          <router-link to="/cookies" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky">Cookie Policy</router-link>
           <span aria-hidden="true">•</span>
-          <button type="button" @click="openCookieSettings" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sparta-blue dark:focus-visible:outline-sparta-sky">Cookie settings</button>
-        </div>
+          <button type="button" @click="openCookieSettings" class="inline-flex min-h-11 items-center px-1.5 text-xs hover:underline text-sparta-blue dark:text-sparta-sky">Cookie settings</button>
+        </nav>
       </div>
     </footer>
     <CookieConsent v-if="isBrowser" />
