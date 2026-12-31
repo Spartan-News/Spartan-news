@@ -16,7 +16,7 @@
     <div v-else-if="highlights.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <a v-for="(highlight, index) in highlights" :key="highlight.id" :href="highlight.url" target="_blank" rel="noopener noreferrer" class="media-card group overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-800/80">
         <div class="aspect-video bg-slate-950 overflow-hidden">
-          <img v-if="showThumbnail(highlight)" :src="highlight.thumbnail" alt="" v-bind="cardImageAttrs(index)" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" @error="markThumbnailFailed(highlight)" />
+          <img v-if="showThumbnail(highlight)" alt="" v-bind="hudlCardImageAttrs(index, highlight.thumbnail)" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" @error="markThumbnailFailed(highlight)" />
           <div v-else class="h-full flex items-center justify-center text-slate-600 text-sm font-bold">SPARTA HIGHLIGHT</div>
         </div>
         <div class="p-4">
@@ -46,7 +46,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { WORKER_URL } from '../services/config.js'
-import { cardImageAttrs } from '../services/imagePriority.js'
+import { hudlCardImageAttrs } from '../services/imagePriority.js'
 
 const highlights = ref([])
 const loading = ref(true)

@@ -22,7 +22,7 @@ const routeAnnouncement = ref('');
 let announceRouteChanges = false;
 const indicatorReady = ref(false);
 const navIndicator = ref({ left: 0, width: 0, visible: false });
-const headerLogoSrc = ref('https://unavatar.io/youtube/spartannewsdaily8847');
+const headerLogoSrc = ref('/logo-96.webp');
 const headerLogoFallbackUsed = ref(false);
 const sectionNames = {
   Home: 'Daily News',

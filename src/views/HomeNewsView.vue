@@ -93,6 +93,7 @@ import VideoPlayerDialog from '../components/VideoPlayerDialog.vue'
 import { cardImageAttrs } from '../services/imagePriority.js'
 import { filterMediaItems } from '../services/mediaFilters.js'
 import { meaningfulDescription } from '../services/videoText.js'
+import { takeHomeFeedResponse } from '../services/feedPrefetch.js'
 import { checkLiveStatus } from '../services/youtube.js'
 
 const router = useRouter()
@@ -143,7 +144,7 @@ async function refreshLiveStatus() {
 async function fetchVideos() {
   isLoading.value = true
   try {
-    const response = await fetch(`${API_BASE_URL}/youtube-feed?handle=spartannewsdaily8847`)
+    const response = await takeHomeFeedResponse(API_BASE_URL)
     if (!response.ok) throw new Error(`Failed to fetch videos (Status ${response.status})`)
     const data = await response.json()
     if (data.error) {
