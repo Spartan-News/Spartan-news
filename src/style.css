@@ -7,8 +7,8 @@
   --color-sparta-darkblue: #001f3f;
   --color-sparta-sky: #7EB6D9;
   --color-sparta-accent: #0b4f8a;
-  --font-sans: "Manrope", "Segoe UI", sans-serif;
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", "Manrope Fallback", "Segoe UI", sans-serif;
+  --font-display: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -185,6 +185,8 @@ body {
 
 #route-content {
   position: relative;
+  /* Keep the footer below the first screen while a lazy route chunk loads. */
+  min-height: calc(100svh - 11rem);
 }
 
 .page-enter-active {
