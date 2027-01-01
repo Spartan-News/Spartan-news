@@ -37,7 +37,10 @@ const canScrollRight = ref(false);
 
 let pollInterval = null;
 
+const scoreLoading = ref(false);
+
 const fetchHudlScores = async () => {
+  scoreLoading.value = true;
   try {
     const res = await fetch(`${WORKER_URL}/check-scores`);
     if (!res.ok) throw new Error(`Scoreboard request failed (${res.status}).`);
@@ -71,8 +74,17 @@ const fetchHudlScores = async () => {
     checkScrollOverflow();
   } catch (err) {
     console.error('Failed to fetch Hudl scores:', err);
-    scoreError.value = 'Could not refresh the scoreboard. Displayed scores may be from the previous update.';
+    scoreError.value = games.value.length
+      ? 'Could not refresh the scoreboard. Displayed scores may be from the previous update.'
+      : 'Could not load the scoreboard. Please try again.';
+  } finally {
+    scoreLoading.value = false;
   }
+};
+
+const retryScores = () => {
+  if (scoreLoading.value) return;
+  fetchHudlScores();
 };
 
 const scoreUpdatedLabel = computed(() => {
@@ -86,7 +98,7 @@ const scoreUpdatedLabel = computed(() => {
 
 const scoreSourceLabel = computed(() => {
   if (scoreError.value) {
-    return `${scoreError.value}${scoreUpdatedLabel.value ? ` Last successful update: ${scoreUpdatedLabel.value}.` : ''}`;
+    return scoreUpdatedLabel.value ? `Last successful update: ${scoreUpdatedLabel.value}.` : 'Waiting for the first successful scoreboard update.';
   }
   if (scoreSource.value === 'manual') {
     return `${scoreWarning.value || 'Hudl is temporarily unavailable.'} Showing the manual backup schedule${scoreUpdatedLabel.value ? `, refreshed at ${scoreUpdatedLabel.value}` : ''}.`;
@@ -109,7 +121,8 @@ const checkScrollOverflow = () => {
 const scrollTabs = (direction) => {
   if (!tabsContainer.value) return;
   const scrollAmount = direction === 'left' ? -150 : 150;
-  tabsContainer.value.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tabsContainer.value.scrollBy({ left: scrollAmount, behavior: reduceMotion ? 'auto' : 'smooth' });
 };
 
 const filteredGames = computed(() => {
@@ -227,7 +240,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="mx-auto my-6 w-full min-w-0 max-w-xl space-y-4">
+  <div class="mx-auto my-6 w-full min-w-0 max-w-xl space-y-4 md:max-w-2xl">
     <MediaSearchFilters
       id-prefix="scoreboard"
       search-label="Search teams and games"
@@ -242,6 +255,17 @@ onUnmounted(() => {
     />
     <p role="status" aria-live="polite" class="text-center text-sm text-slate-300">Showing {{ filteredGames.length }} of {{ games.length }} games.</p>
     <p role="status" aria-live="polite" class="text-center text-xs" :class="scoreSourceClass">{{ scoreSourceLabel }}</p>
+    <div v-if="scoreError" role="alert" class="rounded-xl border border-red-700 bg-red-900/40 p-4 text-red-200">
+      <p class="font-medium">{{ scoreError }}</p>
+      <button
+        type="button"
+        class="mt-3 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-sparta-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#00264d] disabled:cursor-not-allowed disabled:opacity-60"
+        :disabled="scoreLoading"
+        @click="retryScores"
+      >
+        Try again
+      </button>
+    </div>
 
     <!-- Category Filter Tabs -->
     <div role="group" aria-label="Filter games by status" class="flex flex-wrap justify-center gap-1.5 bg-slate-900 border border-slate-800 p-1.5 rounded-xl text-xs font-bold">
@@ -329,7 +353,7 @@ onUnmounted(() => {
       <div 
         ref="tabsContainer"
         @scroll="checkScrollOverflow"
-        class="relative flex min-w-0 w-full gap-2 overflow-x-auto py-1 scrollbar-none scroll-smooth"
+        class="relative flex min-w-0 w-full gap-2 overflow-x-auto py-1 scrollbar-none"
         :class="canScrollLeft || canScrollRight ? 'px-12' : 'px-1'"
       >
         <button
@@ -460,6 +484,11 @@ onUnmounted(() => {
     </div>
 
     <!-- Empty State -->
+    <div v-else-if="scoreError && !games.length" class="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-400">
+      <Trophy class="w-8 h-8 text-slate-600 mx-auto mb-2" />
+      <p class="text-sm font-bold">Scores unavailable</p>
+      <p class="text-xs text-slate-400 mt-1">The latest games could not be loaded. Use Try again to check once more.</p>
+    </div>
     <div v-else class="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-400">
       <Trophy class="w-8 h-8 text-slate-600 mx-auto mb-2" />
       <p class="text-sm font-bold">No Games Found</p>

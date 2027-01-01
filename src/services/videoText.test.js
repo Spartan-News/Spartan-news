@@ -20,6 +20,14 @@ test('a real description is kept, including one that mentions the title', () => 
   );
 });
 
+test('a repeated VS typo is cleaned up and then treated as a title repeat', () => {
+  const title = 'Boys Basketball  Sparta VS Kent City 12-15-2026 7:00 PM';
+  assert.equal(
+    meaningfulDescription(title, 'Boys Basketball  Sparta VS VS Kent City 12-15-2026 7:00 PM'),
+    '',
+  );
+});
+
 test('empty descriptions stay empty', () => {
   assert.equal(meaningfulDescription(TITLE, ''), '');
   assert.equal(meaningfulDescription(TITLE, '   '), '');

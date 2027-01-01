@@ -61,8 +61,7 @@ function onDialogClick(event) {
         :video-id="video.id"
         :title="title"
         :thumbnail="video.thumbnail || ''"
-        poster
-        hide-poster-title
+        autoplay
         flush
         show-external-link
       />
