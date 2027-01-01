@@ -12,6 +12,7 @@ const { isDark, initTheme, toggleTheme } = useTheme();
 const isBrowser = ref(true);
 const route = useRoute();
 const router = useRouter();
+const headerElement = ref(null);
 const navElement = ref(null);
 const navCluster = ref(null);
 const menuElement = ref(null);
@@ -34,11 +35,20 @@ const sectionNames = {
 };
 const currentSection = computed(() => sectionNames[route.name] || '');
 let navResizeObserver;
+let headerResizeObserver;
 let observedClusterWidth = 0;
+
 let measureLock = false;
 let measureAgain = false;
 let lastMeasureKey = '';
 let neededRowWidth = 0;
+
+function syncHeaderOffset() {
+  const height = Math.round(headerElement.value?.getBoundingClientRect?.().height || 0);
+  if (height > 0) {
+    document.documentElement.style.setProperty('--site-header-height', `${height}px`);
+  }
+}
 
 async function updateNavIndicator() {
   await nextTick();
@@ -184,6 +194,11 @@ function onHeaderLogoError() {
 onMounted(() => {
   initTheme();
   initNotifications();
+  syncHeaderOffset();
+  if (headerElement.value && typeof ResizeObserver !== 'undefined') {
+    headerResizeObserver = new ResizeObserver(() => syncHeaderOffset());
+    headerResizeObserver.observe(headerElement.value);
+  }
   measureNav();
   document.fonts?.ready?.then(() => {
     lastMeasureKey = '';
@@ -229,6 +244,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   navResizeObserver?.disconnect();
+  headerResizeObserver?.disconnect();
 });
 </script>
 
@@ -236,7 +252,7 @@ onBeforeUnmount(() => {
   <div class="site-shell text-slate-900 dark:text-slate-100">
     <a href="#route-content" class="skip-to-content">Skip to main content</a>
     <p class="sr-only" aria-live="polite" aria-atomic="true">{{ routeAnnouncement }}</p>
-    <header class="site-header sticky top-0 z-50 text-white">
+    <header ref="headerElement" class="site-header sticky top-0 z-50 text-white">
       <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
         <div class="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-start">
           <router-link to="/" class="flex items-center gap-3 rounded-xl" aria-label="Spartan News home">

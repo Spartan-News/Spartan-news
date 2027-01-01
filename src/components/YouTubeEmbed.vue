@@ -105,7 +105,6 @@ function onPosterError() {
           class="yt-frame"
           width="640"
           height="360"
-          loading="eager"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen

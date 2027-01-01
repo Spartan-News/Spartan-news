@@ -46,7 +46,7 @@
         <article v-for="(video, index) in pageVideos" :key="video.id" class="media-card group overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-800/80 shadow-lg">
           <div class="relative aspect-video overflow-hidden bg-slate-900">
             <button type="button" tabindex="-1" aria-hidden="true" class="block h-full w-full" @click="playVideo(video)">
-              <img :src="video.thumbnail" alt="" v-bind="cardImageAttrs(index)" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <img v-if="showCardImage(video)" alt="" v-bind="youtubeCardImageAttrs(index, video.thumbnail, video.id)" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" @error="onCardImageError($event, video)" />
               <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></span>
               <span class="pointer-events-none absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[#003366] shadow-lg">
                 <Play class="h-5 w-5 fill-current" aria-hidden="true" />
@@ -83,7 +83,7 @@ import { useRouter } from 'vue-router'
 import { Play } from 'lucide-vue-next'
 import MediaSearchFilters from '../components/MediaSearchFilters.vue'
 import VideoPlayerDialog from '../components/VideoPlayerDialog.vue'
-import { cardImageAttrs } from '../services/imagePriority.js'
+import { nextCardThumbnailSrc, youtubeCardImageAttrs } from '../services/imagePriority.js'
 import { filterMediaItems } from '../services/mediaFilters.js'
 import { meaningfulDescription } from '../services/videoText.js'
 
@@ -102,15 +102,31 @@ const pageVideos = computed(() => filteredVideos.value.slice((currentPage.value 
 const rangeStart = computed(() => filteredVideos.value.length ? (currentPage.value - 1) * pageSize.value + 1 : 0)
 const rangeEnd = computed(() => Math.min(currentPage.value * pageSize.value, filteredVideos.value.length))
 const API_BASE_URL = import.meta.env.VITE_WORKER_URL || 'https://noti.router.app.shsnews.live'
+const failedThumbnails = ref(new Set())
 
 onMounted(fetchPastStreams)
 
 function blurb(video) { return meaningfulDescription(video?.title, video?.description) }
+function showCardImage(video) { return Boolean(video?.thumbnail || video?.id) && !failedThumbnails.value.has(video.id) }
+function onCardImageError(event, video) {
+  const img = event?.target
+  const next = nextCardThumbnailSrc(img?.currentSrc || img?.src, video?.id)
+  if (next && img) {
+    img.removeAttribute('srcset')
+    img.src = next
+    return
+  }
+  if (!video?.id) return
+  const failed = new Set(failedThumbnails.value)
+  failed.add(video.id)
+  failedThumbnails.value = failed
+}
 function applyFilters() { appliedFilters.value = { ...draftFilters.value }; currentPage.value = 1 }
 function clearFilters() { draftFilters.value = { query: '', fromDate: '', toDate: '' }; applyFilters() }
 
 async function fetchPastStreams() {
   isLoading.value = true
+  failedThumbnails.value = new Set()
   try {
     const response = await fetch(`${API_BASE_URL}/youtube-feed?handle=SpartanNewsLive`)
     if (!response.ok) throw new Error(`Failed to fetch live streams (Status ${response.status})`)

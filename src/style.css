@@ -13,6 +13,7 @@
 
 html {
   scroll-padding-top: 5.5rem;
+  --site-header-height: 5.5rem;
 }
 
 h1, h2 {
@@ -220,8 +221,8 @@ body {
 dialog.video-dialog {
   position: fixed;
   inset: 0;
-  width: min(1100px, calc(100vw - 1rem));
-  max-width: min(1100px, calc(100vw - 1rem));
+  width: min(1100px, calc(100vw - 1rem), calc((100dvh - 9rem) * 16 / 9));
+  max-width: min(1100px, calc(100vw - 1rem), calc((100dvh - 9rem) * 16 / 9));
   height: fit-content;
   max-height: calc(100dvh - 1.5rem);
   margin: auto !important;
@@ -233,6 +234,31 @@ dialog.video-dialog {
   color: #f8fafc;
   box-shadow: 0 28px 80px rgb(0 0 0 / 55%);
   animation: dialog-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* OneSignal's slidedown is a full-width fixed bar at the top of the page.
+   Keep it below the sticky header so Daily News, Scores, and Menu stay usable. */
+#onesignal-slidedown-container.onesignal-slidedown-container {
+  top: calc(var(--site-header-height, 5.5rem) + 0.5rem) !important;
+  pointer-events: none !important;
+  z-index: 70 !important;
+}
+
+#onesignal-slidedown-dialog {
+  pointer-events: auto !important;
+  overflow: hidden;
+  border: 1px solid rgb(126 182 217 / 45%);
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px rgb(0 20 40 / 0.22);
+}
+
+#onesignal-slidedown-allow-button.slidedown-button {
+  background: #003366 !important;
+  color: #fff !important;
+}
+
+#onesignal-slidedown-cancel-button.slidedown-button {
+  color: #003366 !important;
 }
 
 .video-dialog::backdrop {

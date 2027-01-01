@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cardImageAttrs, hudlCardImageAttrs } from './imagePriority.js';
+import { cardImageAttrs, hudlCardImageAttrs, nextCardThumbnailSrc, youtubeCardImageAttrs } from './imagePriority.js';
 
 test('the first card image loads immediately and ahead of the others', () => {
   const attrs = cardImageAttrs(0);
@@ -20,6 +20,24 @@ test('later card images wait until they are near the screen', () => {
     assert.equal(attrs.width, 640);
     assert.equal(attrs.height, 360);
   }
+});
+
+test('YouTube cards offer a 16:9 thumbnail and keep the 4:3 fallback', () => {
+  const attrs = youtubeCardImageAttrs(0, 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg', 'abcdefghijk');
+  assert.equal(attrs.src, 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg');
+  assert.match(attrs.srcset, /mqdefault\.jpg 320w/);
+  assert.match(attrs.srcset, /hqdefault\.jpg 480w/);
+  assert.doesNotMatch(attrs.srcset, /maxresdefault/);
+  assert.match(attrs.sizes, /33vw/);
+  assert.equal(attrs.fetchpriority, 'high');
+});
+
+test('a failed YouTube card image falls back once to hqdefault', () => {
+  assert.equal(
+    nextCardThumbnailSrc('https://i.ytimg.com/vi/abcdefghijk/mqdefault.jpg', 'abcdefghijk'),
+    'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg',
+  );
+  assert.equal(nextCardThumbnailSrc('https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg', 'abcdefghijk'), '');
 });
 
 test('Hudl cards prefer the 480px thumbnail and keep a srcset', () => {

@@ -14,6 +14,7 @@ const styleSource = readFileSync(new URL('../style.css', import.meta.url), 'utf8
 test('scoreboard game tabs stay inside the page instead of stretching it sideways', () => {
   assert.match(scoreboardView, /min-w-0/);
   assert.match(scoreboard, /w-full min-w-0 max-w-xl/);
+  assert.match(scoreboard, /md:max-w-2xl/);
   assert.match(scoreboard, /relative flex min-w-0 w-full items-center/);
   assert.match(scoreboard, /relative flex min-w-0 w-full gap-2 overflow-x-auto/);
   assert.match(scoreboard, /class="relative min-h-11 px-3.5 py-2/);

@@ -12,6 +12,51 @@ export function cardImageAttrs(index) {
   return { ...shared, loading: 'lazy', decoding: 'async' };
 }
 
+export function cardImageSizes() {
+  return '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw';
+}
+
+const YOUTUBE_THUMB = /^https:\/\/i\.ytimg\.com\/vi\/([^/]+)\/(mqdefault|hqdefault|sddefault|maxresdefault)\.jpg(?:\?.*)?$/i;
+
+/**
+ * Daily News and Past Streams cards sit in a 16:9 frame. YouTube's default
+ * hqdefault file is 4:3 with letterbox bars, so offer the 16:9 mqdefault
+ * file for smaller cards and keep hqdefault as the fallback src.
+ */
+export function youtubeCardImageAttrs(index, thumbnail, videoId = '') {
+  const attrs = cardImageAttrs(index);
+  const original = typeof thumbnail === 'string' ? thumbnail.trim() : '';
+  const idFromUrl = original.match(YOUTUBE_THUMB)?.[1] || '';
+  const id = (typeof videoId === 'string' && videoId.trim()) || idFromUrl;
+  if (!id) {
+    return { ...attrs, src: original };
+  }
+
+  const mq = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+  const hq = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  return {
+    ...attrs,
+    src: original || hq,
+    srcset: `${mq} 320w, ${hq} 480w`,
+    sizes: cardImageSizes(),
+  };
+}
+
+/**
+ * After a card thumbnail fails:
+ * - fall back once to hqdefault when a sharper or 16:9 file was requested
+ * - return '' when hqdefault also failed, so the broken image can be hidden
+ */
+export function nextCardThumbnailSrc(failedSrc, videoId = '') {
+  const original = typeof failedSrc === 'string' ? failedSrc.trim() : '';
+  const idFromUrl = original.match(YOUTUBE_THUMB)?.[1] || '';
+  const id = (typeof videoId === 'string' && videoId.trim()) || idFromUrl;
+  if (!id) return '';
+  const hq = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  if (!original || original === hq || original.startsWith(`${hq}?`)) return '';
+  return hq;
+}
+
 /**
  * Hudl highlight cards are shown around 360-480 CSS pixels wide, but the feed
  * hands out 720px JPEGs. Prefer the 480px file and offer 360/720 in srcset.
